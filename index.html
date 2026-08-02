@@ -194,19 +194,21 @@
                     </div>
                 </div>
 
-                <!-- NEW PUNCH IN SYSTEM -->
-                <div class="px-6 py-5 border-b border-white/5 bg-black/20">
-                    <button id="btn-punch-in" class="w-full bg-brand-green/20 hover:bg-brand-green/30 text-brand-green border border-brand-green/40 py-3 rounded text-xs font-mono transition-all shadow-[0_0_10px_rgba(16,185,129,0.1)] hover:shadow-[0_0_15px_rgba(16,185,129,0.2)] tracking-widest uppercase font-bold">
-                        REPORT FOR DUTY (PUNCH IN)
-                    </button>
-                    
-                    <div id="display-punch-in" class="hidden flex items-center justify-between bg-black/40 p-3.5 rounded border border-white/5 shadow-inner">
-                        <div class="flex items-center gap-2">
-                            <div class="w-2 h-2 rounded-full bg-brand-green pulse-dot"></div>
-                            <span class="text-xs text-slate-300 font-mono uppercase tracking-wider">Shift Started</span>
-                        </div>
-                        <span id="punch-in-time-text" class="text-brand-green font-mono font-bold text-sm tracking-widest">--:-- AM</span>
+                <!-- WEEKLY PUNCH-IN MATRIX (MON - SAT) -->
+                <div class="px-5 py-4 border-b border-white/5 bg-black/20">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-[10px] text-brand-gold font-mono uppercase tracking-widest">Weekly Attendance (Mon-Sat)</span>
+                        <span id="current-day-badge" class="text-[9px] bg-brand-blue/20 text-brand-blue border border-brand-blue/30 px-2 py-0.5 rounded font-mono">--</span>
                     </div>
+
+                    <!-- Days Grid -->
+                    <div id="weekly-grid" class="space-y-1.5 mb-3 font-mono text-xs">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <button id="btn-punch-in" class="w-full bg-brand-green/20 hover:bg-brand-green/30 text-brand-green border border-brand-green/40 py-2.5 rounded text-xs font-mono transition-all shadow-[0_0_10px_rgba(16,185,129,0.1)] tracking-widest uppercase font-bold">
+                        REPORT FOR TODAY'S DUTY
+                    </button>
                 </div>
 
                 <!-- Daily Directives -->
@@ -377,29 +379,82 @@
             // --- CONSTANTS & CONFIG ---
             const VALID_CREDENTIALS = ["NPSC-2027-001", "NPSC2027001"];
             const LOCAL_STORAGE_DAILY = 'npsc_daily_data';
+            const LOCAL_STORAGE_WEEKLY = 'npsc_weekly_punch';
             const LOCAL_STORAGE_MOCKS = 'npsc_mock_history';
             
             // --- STATE MANAGEMENT ---
             let dailyData = loadDailyData();
+            let weeklyPunch = loadWeeklyPunch();
             let mockHistory = JSON.parse(localStorage.getItem(LOCAL_STORAGE_MOCKS)) || [];
             let chartInstance = null;
             let codeReader = null;
+
+            // --- WEEKLY PUNCH-IN MANAGEMENT ---
+            const WEEK_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+            function getWeekKey() {
+                const now = new Date();
+                const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+                const day = d.getUTCDay() || 7;
+                d.setUTCDate(d.getUTCDate() + 4 - day);
+                const yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
+                const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+                return `${d.getUTCFullYear()}-W${weekNo}`;
+            }
+
+            function loadWeeklyPunch() {
+                const currentWeek = getWeekKey();
+                let stored = JSON.parse(localStorage.getItem(LOCAL_STORAGE_WEEKLY));
+                if (!stored || stored.weekKey !== currentWeek) {
+                    const newWeekly = {
+                        weekKey: currentWeek,
+                        records: { Monday: null, Tuesday: null, Wednesday: null, Thursday: null, Friday: null, Saturday: null }
+                    };
+                    localStorage.setItem(LOCAL_STORAGE_WEEKLY, JSON.stringify(newWeekly));
+                    return newWeekly;
+                }
+                return stored;
+            }
+
+            function saveWeeklyPunch() {
+                localStorage.setItem(LOCAL_STORAGE_WEEKLY, JSON.stringify(weeklyPunch));
+                renderWeeklyGrid();
+            }
+
+            function renderWeeklyGrid() {
+                const gridContainer = document.getElementById('weekly-grid');
+                const badge = document.getElementById('current-day-badge');
+                gridContainer.innerHTML = '';
+
+                const todayIndex = new Date().getDay(); // 0 is Sun, 1 is Mon... 6 is Sat
+                const daysMapNum = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday' };
+                const currentDayName = daysMapNum[todayIndex] || 'Sunday';
+
+                badge.textContent = currentDayName.toUpperCase();
+
+                WEEK_DAYS.forEach(day => {
+                    const timeVal = weeklyPunch.records[day];
+                    const isToday = (day === currentDayName);
+                    
+                    const row = document.createElement('div');
+                    row.className = `flex justify-between items-center p-2 rounded border ${isToday ? 'bg-brand-blue/10 border-brand-blue/40 text-white' : 'bg-black/30 border-white/5 text-slate-400'}`;
+                    
+                    row.innerHTML = `
+                        <span class="text-[11px] font-bold ${isToday ? 'text-brand-blue' : ''}">${day.substring(0,3).toUpperCase()}</span>
+                        <span class="font-mono text-[11px] ${timeVal ? 'text-brand-green font-bold' : 'text-slate-600'}">${timeVal ? timeVal : '--:--'}</span>
+                    `;
+                    gridContainer.appendChild(row);
+                });
+            }
 
             // --- AUTO-RESET LOGIC ---
             function loadDailyData() {
                 const today = new Date().toLocaleDateString();
                 let stored = JSON.parse(localStorage.getItem(LOCAL_STORAGE_DAILY));
-                
-                // If it's a new day or no data exists, reset tracking but punchInTime is null
                 if (!stored || stored.date !== today) {
-                    const newData = { date: today, hours: 0, mcqs: 0, punchInTime: null };
+                    const newData = { date: today, hours: 0, mcqs: 0 };
                     localStorage.setItem(LOCAL_STORAGE_DAILY, JSON.stringify(newData));
                     return newData;
-                }
-                
-                // Compatibility check for older save without punchInTime
-                if (stored.punchInTime === undefined) {
-                    stored.punchInTime = null;
                 }
                 return stored;
             }
@@ -487,6 +542,7 @@
                         loginOverlay.classList.add('hidden');
                         dashboard.classList.remove('hidden');
                         updateDailyUI();
+                        renderWeeklyGrid();
                         renderTable();
                         initChart();
                     }, 500);
@@ -510,12 +566,19 @@
                 initializeScanner();
             });
 
-            // --- DASHBOARD: PUNCH-IN SYSTEM ---
+            // --- DASHBOARD: WEEKLY PUNCH-IN ACTION ---
             const btnPunchIn = document.getElementById('btn-punch-in');
-            const displayPunchIn = document.getElementById('display-punch-in');
-            const textPunchIn = document.getElementById('punch-in-time-text');
 
             btnPunchIn.addEventListener('click', () => {
+                const todayIndex = new Date().getDay();
+                const daysMapNum = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday' };
+                const currentDayName = daysMapNum[todayIndex];
+
+                if (!currentDayName) {
+                    alert("TODAY IS SUNDAY (REST DAY / QA AUDIT DAY). DUTY REPORTING IS MONDAY TO SATURDAY.");
+                    return;
+                }
+
                 const now = new Date();
                 let hours = now.getHours();
                 let minutes = now.getMinutes();
@@ -524,9 +587,9 @@
                 hours = hours ? hours : 12; 
                 minutes = minutes < 10 ? '0' + minutes : minutes;
                 
-                dailyData.punchInTime = `${hours}:${minutes} ${ampm}`;
-                playBeep(); // Double satisfying corporate beep
-                saveDailyData();
+                weeklyPunch.records[currentDayName] = `${hours}:${minutes} ${ampm}`;
+                playBeep();
+                saveWeeklyPunch();
             });
 
             // --- DASHBOARD: DAILY YIELD & SESSION ---
@@ -536,17 +599,6 @@
             const elBarMcqs = document.getElementById('bar-mcqs');
 
             function updateDailyUI() {
-                // Handle Punch-In UI
-                if (dailyData.punchInTime) {
-                    btnPunchIn.classList.add('hidden');
-                    displayPunchIn.classList.remove('hidden');
-                    textPunchIn.textContent = dailyData.punchInTime;
-                } else {
-                    btnPunchIn.classList.remove('hidden');
-                    displayPunchIn.classList.add('hidden');
-                }
-
-                // Handle Progress Bars
                 const hrs = parseFloat(dailyData.hours).toFixed(1);
                 elDispHours.textContent = `${hrs} / 10.0`;
                 let hrsPercent = Math.min((dailyData.hours / 10) * 100, 100);
