@@ -194,6 +194,21 @@
                     </div>
                 </div>
 
+                <!-- NEW PUNCH IN SYSTEM -->
+                <div class="px-6 py-5 border-b border-white/5 bg-black/20">
+                    <button id="btn-punch-in" class="w-full bg-brand-green/20 hover:bg-brand-green/30 text-brand-green border border-brand-green/40 py-3 rounded text-xs font-mono transition-all shadow-[0_0_10px_rgba(16,185,129,0.1)] hover:shadow-[0_0_15px_rgba(16,185,129,0.2)] tracking-widest uppercase font-bold">
+                        REPORT FOR DUTY (PUNCH IN)
+                    </button>
+                    
+                    <div id="display-punch-in" class="hidden flex items-center justify-between bg-black/40 p-3.5 rounded border border-white/5 shadow-inner">
+                        <div class="flex items-center gap-2">
+                            <div class="w-2 h-2 rounded-full bg-brand-green pulse-dot"></div>
+                            <span class="text-xs text-slate-300 font-mono uppercase tracking-wider">Shift Started</span>
+                        </div>
+                        <span id="punch-in-time-text" class="text-brand-green font-mono font-bold text-sm tracking-widest">--:-- AM</span>
+                    </div>
+                </div>
+
                 <!-- Daily Directives -->
                 <div class="p-6 flex-grow">
                     <h3 class="text-[10px] text-slate-500 uppercase tracking-widest font-mono mb-4 border-b border-white/5 pb-2">Non-Negotiable Directives</h3>
@@ -258,7 +273,7 @@
                             </div>
                         </div>
                     </div>
-                    <button id="btn-log-session" class="w-full bg-brand-blue/10 hover:bg-brand-blue/20 text-brand-blue border border-brand-blue/30 py-3 rounded font-mono text-sm transition-colors mt-4">
+                    <button id="btn-log-session" class="w-full bg-brand-blue/10 hover:bg-brand-blue/20 text-brand-blue border border-brand-blue/30 py-3 rounded font-mono text-sm transition-colors mt-4 tracking-widest">
                         COMMIT SESSION TIME
                     </button>
                 </div>
@@ -291,7 +306,7 @@
                         
                         <div class="flex gap-2">
                             <input type="number" id="add-mcqs-input" placeholder="Qty" min="1" class="glass-input w-20 px-2 py-2 rounded text-sm text-center font-mono">
-                            <button id="btn-add-mcqs" class="flex-grow bg-brand-gold/10 hover:bg-brand-gold/20 text-brand-gold border border-brand-gold/30 py-2 rounded text-xs font-mono transition-colors">
+                            <button id="btn-add-mcqs" class="flex-grow bg-brand-gold/10 hover:bg-brand-gold/20 text-brand-gold border border-brand-gold/30 py-2 rounded text-xs font-mono transition-colors tracking-widest">
                                 QUICK ADD MCQs
                             </button>
                         </div>
@@ -322,7 +337,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6 bg-black/30 p-4 rounded border border-white/5">
                         <input type="text" id="audit-module" placeholder="Module (e.g. CST-1)" class="glass-input px-4 py-2.5 rounded text-sm font-mono uppercase">
                         <input type="number" id="audit-score" placeholder="Score (0-720)" min="0" max="720" class="glass-input px-4 py-2.5 rounded text-sm font-mono">
-                        <button id="btn-add-audit" class="bg-brand-green/10 hover:bg-brand-green/20 text-brand-green border border-brand-green/30 py-2.5 rounded text-xs font-mono transition-colors">
+                        <button id="btn-add-audit" class="bg-brand-green/10 hover:bg-brand-green/20 text-brand-green border border-brand-green/30 py-2.5 rounded text-xs font-mono transition-colors tracking-widest">
                             LOG EXAM RESULT
                         </button>
                     </div>
@@ -375,10 +390,16 @@
                 const today = new Date().toLocaleDateString();
                 let stored = JSON.parse(localStorage.getItem(LOCAL_STORAGE_DAILY));
                 
+                // If it's a new day or no data exists, reset tracking but punchInTime is null
                 if (!stored || stored.date !== today) {
-                    const newData = { date: today, hours: 0, mcqs: 0 };
+                    const newData = { date: today, hours: 0, mcqs: 0, punchInTime: null };
                     localStorage.setItem(LOCAL_STORAGE_DAILY, JSON.stringify(newData));
                     return newData;
+                }
+                
+                // Compatibility check for older save without punchInTime
+                if (stored.punchInTime === undefined) {
+                    stored.punchInTime = null;
                 }
                 return stored;
             }
@@ -426,11 +447,9 @@
             function initializeScanner() {
                 codeReader = new ZXing.BrowserMultiFormatReader();
                 
-                // Add a small delay for Android Chrome tablet to breathe
                 setTimeout(() => {
                     codeReader.listVideoInputDevices().then((videoInputDevices) => {
                         if (videoInputDevices.length > 0) {
-                            // Try to start scanner
                             codeReader.decodeFromVideoDevice(null, 'scanner-video', (result, err) => {
                                 if (result) {
                                     handleAuthentication(result.getText());
@@ -480,7 +499,6 @@
             loginBtn.addEventListener('click', () => handleAuthentication(authInput.value));
             authInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleAuthentication(authInput.value); });
             
-            // Start scanner logic
             initializeScanner();
 
             // --- DASHBOARD: LOGOUT ---
@@ -492,6 +510,25 @@
                 initializeScanner();
             });
 
+            // --- DASHBOARD: PUNCH-IN SYSTEM ---
+            const btnPunchIn = document.getElementById('btn-punch-in');
+            const displayPunchIn = document.getElementById('display-punch-in');
+            const textPunchIn = document.getElementById('punch-in-time-text');
+
+            btnPunchIn.addEventListener('click', () => {
+                const now = new Date();
+                let hours = now.getHours();
+                let minutes = now.getMinutes();
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12;
+                hours = hours ? hours : 12; 
+                minutes = minutes < 10 ? '0' + minutes : minutes;
+                
+                dailyData.punchInTime = `${hours}:${minutes} ${ampm}`;
+                playBeep(); // Double satisfying corporate beep
+                saveDailyData();
+            });
+
             // --- DASHBOARD: DAILY YIELD & SESSION ---
             const elDispHours = document.getElementById('display-hours');
             const elBarHours = document.getElementById('bar-hours');
@@ -499,6 +536,17 @@
             const elBarMcqs = document.getElementById('bar-mcqs');
 
             function updateDailyUI() {
+                // Handle Punch-In UI
+                if (dailyData.punchInTime) {
+                    btnPunchIn.classList.add('hidden');
+                    displayPunchIn.classList.remove('hidden');
+                    textPunchIn.textContent = dailyData.punchInTime;
+                } else {
+                    btnPunchIn.classList.remove('hidden');
+                    displayPunchIn.classList.add('hidden');
+                }
+
+                // Handle Progress Bars
                 const hrs = parseFloat(dailyData.hours).toFixed(1);
                 elDispHours.textContent = `${hrs} / 10.0`;
                 let hrsPercent = Math.min((dailyData.hours / 10) * 100, 100);
