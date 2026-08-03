@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEET Prep & Select Co. | Global HQ Terminal v8.0</title>
+    <title>NEET Prep & Select Co. | Global HQ Terminal v8.1</title>
     
     <!-- Premium Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -36,8 +36,9 @@
         }
     </script>
 
-    <!-- External Libraries -->
+    <!-- External Libraries (ZXing Scanner is BACK) -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/@zxing/library@latest"></script>
 
     <!-- Ultimate Custom CSS -->
     <style>
@@ -45,14 +46,12 @@
             font-family: 'Inter', sans-serif;
             background-color: #050914;
             color: #f8fafc;
-            /* High-end tech grid background */
             background-image: 
                 linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
             background-size: 32px 32px;
         }
 
-        /* Neumorphic Glass Panels */
         .titan-panel {
             background: linear-gradient(145deg, #0d1326, #0a0f1d);
             border: 1px solid #1e293b;
@@ -80,269 +79,547 @@
             background-color: rgba(0, 0, 0, 0.6);
         }
 
-        /* Stealth Scrollbar for Tablet */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #050914; }
         ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+
+        /* Scanner Animations */
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #0ea5e9;
+            box-shadow: 0 0 15px #0ea5e9, 0 0 30px #0ea5e9;
+            animation: scan 2s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .pulse-dot { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
     </style>
 </head>
-<body class="min-h-screen selection:bg-brand-gold selection:text-black flex flex-col">
+<body class="min-h-screen selection:bg-brand-gold selection:text-black flex flex-col relative">
 
     <!-- ==========================================
-         EXECUTIVE NAVIGATION BAR (Fixed Top)
+         LOGIN OVERLAY (RESTORED & UPGRADED)
          ========================================== -->
-    <nav class="sticky top-0 z-50 bg-[#050914]/95 backdrop-blur-xl border-b border-brand-border px-6 py-4 shadow-2xl">
-        <div class="max-w-[1920px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+    <div id="login-overlay" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#050914]/95 backdrop-blur-xl transition-opacity duration-500">
+        <div class="titan-panel p-8 w-full max-w-md relative overflow-hidden border-t-4 border-t-brand-gold shadow-[0_0_50px_rgba(0,0,0,0.8)]">
             
-            <!-- Corporate Identity -->
-            <div class="flex items-center gap-5 w-full md:w-auto">
-                <div class="w-12 h-12 bg-gradient-to-br from-brand-gold to-yellow-600 rounded flex items-center justify-center font-black text-black text-2xl shadow-[0_0_20px_rgba(251,191,36,0.3)] shrink-0 border border-yellow-300">
-                    N
-                </div>
-                <div>
-                    <h1 class="text-xl font-black text-white tracking-[0.2em] uppercase leading-tight">NEET PREP & SELECT CO.</h1>
-                    <p class="text-[11px] text-brand-gold font-mono tracking-widest uppercase mt-0.5">Research & Performance Division</p>
-                    <p class="text-[10px] text-slate-500 font-mono tracking-widest uppercase mt-0.5">100 Wall Street, Suite 4500 New York, NY 10005 USA</p>
-                </div>
-            </div>
-            
-            <!-- Compensation & Target Blueprint -->
-            <div class="flex flex-row items-center gap-6 md:gap-8 bg-[#0a0f1d] p-3 rounded-lg border border-brand-border shadow-inner w-full md:w-auto overflow-x-auto">
-                <div class="text-right shrink-0">
-                    <p class="text-[10px] text-slate-400 uppercase tracking-widest font-mono">Monthly Base Salary</p>
-                    <p class="text-sm text-brand-green font-black tracking-wide">$10,000 USD <span class="text-[10px] text-slate-500 font-medium">(Prorated)</span></p>
-                </div>
-                <div class="w-px h-10 bg-brand-border shrink-0"></div>
-                <div class="text-left shrink-0">
-                    <p class="text-[10px] text-slate-400 uppercase tracking-widest font-mono">Promotion Bonus</p>
-                    <p class="text-sm text-brand-gold font-black tracking-wide">MBBS SEAT <span class="text-[10px] text-brand-blue font-bold">(VMMC, ND)</span></p>
-                </div>
+            <div class="text-center mb-8">
+                <div class="w-14 h-14 bg-gradient-to-br from-brand-gold to-yellow-600 rounded-lg mx-auto mb-4 flex items-center justify-center font-black text-black text-3xl shadow-[0_0_20px_rgba(251,191,36,0.3)] border border-yellow-300">N</div>
+                <h1 class="text-2xl font-black text-white tracking-[0.15em] uppercase">NEET PREP & SELECT CO.</h1>
+                <p class="text-[10px] text-brand-gold mt-1 uppercase tracking-widest font-mono">Global Headquarters | SECURE LOGIN</p>
             </div>
 
+            <!-- Scanner Box -->
+            <div class="relative w-full aspect-video bg-[#050914] rounded-lg overflow-hidden border border-brand-border mb-6 flex items-center justify-center shadow-inner">
+                <video id="scanner-video" class="w-full h-full object-cover hidden"></video>
+                <div id="scanner-placeholder" class="text-brand-blue font-mono text-xs flex flex-col items-center text-center px-4">
+                    <svg class="w-8 h-8 mb-3 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path></svg>
+                    Initializing Biometric Scanner...
+                </div>
+                <div class="scan-line hidden" id="scan-animation"></div>
+            </div>
+
+            <!-- Manual Override -->
+            <div class="space-y-4">
+                <input type="text" id="auth-input" placeholder="Enter ID: NPSC-2027-001" class="titan-input w-full px-4 py-3.5 rounded-lg text-sm font-mono tracking-widest text-center uppercase font-bold" autocomplete="off">
+                <button id="login-btn" class="w-full bg-brand-gold hover:bg-yellow-500 text-[#050914] font-black py-3.5 rounded-lg transition-all shadow-[0_0_15px_rgba(251,191,36,0.2)] tracking-[0.2em] uppercase text-xs">
+                    AUTHORIZE ACCESS
+                </button>
+                <p id="login-error" class="text-brand-red text-xs text-center hidden font-mono tracking-widest uppercase font-bold mt-2">⚠️ ACCESS DENIED</p>
+            </div>
         </div>
-    </nav>
+    </div>
 
-    <!-- MAIN DASHBOARD GRID (Natural Scroll enabled) -->
-    <div class="max-w-[1920px] mx-auto w-full flex-grow p-4 md:p-6 lg:p-8">
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-8 items-start">
-                        <!-- ==============================================
-                 LEFT SIDEBAR (Profile, Roster, Directives)
-                 ============================================== -->
-            <aside class="xl:col-span-3 space-y-6 xl:space-y-8 flex flex-col">
+    <!-- MAIN DASHBOARD (HIDDEN UNTIL LOGIN) -->
+    <div id="app-dashboard" class="hidden w-full min-h-screen flex flex-col">
+                <!-- ==========================================
+             PART 2/8: EXECUTIVE NAVIGATION & TOP BAR
+             ========================================== -->
+        <nav class="sticky top-0 z-50 bg-[#050914]/95 backdrop-blur-xl border-b border-brand-border px-6 py-4 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.8)]">
+            <div class="max-w-[1920px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
                 
-                <!-- 1. EXECUTIVE PROFILE CARD -->
-                <div class="titan-panel overflow-hidden border-t-4 border-t-brand-blue relative">
-                    <!-- Tech background graphic -->
-                    <div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
-                        <svg class="w-32 h-32 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <!-- Corporate Identity & Logo -->
+                <div class="flex items-center gap-5 w-full md:w-auto">
+                    <div class="w-12 h-12 bg-gradient-to-br from-brand-gold to-yellow-600 rounded flex items-center justify-center font-black text-black text-2xl shadow-[0_0_20px_rgba(251,191,36,0.3)] shrink-0 border border-yellow-300 relative overflow-hidden group">
+                        <span class="relative z-10">N</span>
+                        <div class="absolute inset-0 bg-white/20 transform -skew-x-12 translate-x-full group-hover:translate-x-0 transition-transform duration-700 ease-out"></div>
                     </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-xl font-black text-white tracking-[0.2em] uppercase leading-tight flex items-center gap-2">
+                            NEET PREP & SELECT CO.
+                            <span class="px-2 py-0.5 bg-brand-blue/10 border border-brand-blue/30 rounded text-[9px] text-brand-blue tracking-widest shadow-[0_0_10px_rgba(14,165,233,0.2)]">v8.1 TITAN</span>
+                        </h1>
+                        <p class="text-[11px] text-brand-gold font-mono tracking-widest uppercase mt-0.5 font-bold">Research & Performance Division</p>
+                        <p class="text-[10px] text-slate-500 font-mono tracking-widest uppercase mt-0.5">100 Wall Street, Suite 4500 New York, NY 10005 USA</p>
+                    </div>
+                </div>
+                
+                <!-- System Status Ticker -->
+                <div class="hidden lg:flex flex-col justify-center items-center px-8 py-2 border-l border-r border-brand-border/50 bg-[#0d1326]/50 rounded-lg">
+                    <p class="text-[9px] text-slate-400 font-mono tracking-widest uppercase mb-1 flex items-center gap-1">
+                        <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        Global Server Status
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <div class="w-2.5 h-2.5 rounded-full bg-brand-green animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]"></div>
+                        <span class="text-xs font-mono text-brand-green tracking-widest font-black">ENCRYPTED & LOCKED</span>
+                    </div>
+                </div>
+
+                <!-- Compensation & Target Blueprint -->
+                <div class="flex flex-row items-center gap-6 md:gap-8 bg-[#0a0f1d] p-3.5 rounded-xl border border-brand-border shadow-inner w-full md:w-auto overflow-x-auto relative group">
+                    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiMzMzQxNTUiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PC9zdmc+')] opacity-20 pointer-events-none group-hover:opacity-30 transition-opacity"></div>
                     
-                    <div class="p-6 relative z-10 flex flex-col items-center text-center">
-                        <div class="relative mb-4">
-                            <!-- Aapki photo yahan automatically aayegi -->
-                            <img src="photo.jpg" alt="Aman Jha" onerror="this.outerHTML='<div class=\'w-24 h-24 rounded-lg bg-[#050914] border-2 border-brand-gold flex items-center justify-center text-3xl font-black font-mono text-brand-gold shadow-[0_0_15px_rgba(251,191,36,0.2)]\'>AJ</div>'" class="w-24 h-24 rounded-lg border-2 border-brand-gold object-cover bg-[#050914] shadow-[0_0_20px_rgba(251,191,36,0.15)] relative z-10">
-                            <!-- Live status indicator -->
-                            <div class="absolute -bottom-2 -right-2 w-4 h-4 bg-brand-green rounded-full border-2 border-[#0d1326] shadow-[0_0_10px_rgba(16,185,129,0.8)] z-20"></div>
-                        </div>
-                        <h2 class="text-2xl font-black text-white uppercase tracking-widest">Aman Jha</h2>
-                        <p class="text-[11px] text-brand-gold font-mono tracking-widest mt-1 bg-brand-gold/10 px-3 py-1 rounded border border-brand-gold/20">ID: NPSC-2027-001</p>
-                        <p class="text-xs text-brand-blue font-bold uppercase tracking-widest mt-3">Junior Research Associate</p>
-                    </div>
-                </div>
-
-                <!-- 2. SECURE DUTY ROSTER (PUNCH-IN) -->
-                <div class="titan-panel border-t-4 border-t-brand-green">
-                    <div class="titan-header px-6 py-4 flex justify-between items-center">
-                        <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Duty Roster</h3>
-                        <span id="current-day-badge" class="px-2 py-1 bg-[#050914] border border-brand-green/30 rounded text-[9px] text-brand-green font-mono uppercase font-bold shadow-[0_0_10px_rgba(16,185,129,0.1)]">--</span>
-                    </div>
-                    <div class="p-6">
-                        <div id="weekly-grid" class="space-y-2 mb-6">
-                            <!-- JS will generate Monday-Saturday grid here -->
-                        </div>
-                        <button id="btn-punch-in" class="w-full bg-brand-green hover:bg-emerald-400 text-[#050914] font-black py-4 rounded-lg text-sm font-mono uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] hover:-translate-y-0.5">
-                            REPORT FOR TODAY'S DUTY
-                        </button>
-                        <p class="text-center text-[10px] text-slate-500 font-mono mt-3 uppercase tracking-wider">🔒 Time locks permanently</p>
-                    </div>
-                </div>
-
-                <!-- 3. NON-NEGOTIABLE DIRECTIVES -->
-                <div class="titan-panel border-t-4 border-t-brand-gold">
-                    <div class="titan-header px-6 py-4">
-                        <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Core Directives</h3>
-                    </div>
-                    <div class="p-6 space-y-3">
-                        <div class="bg-[#050914] p-3.5 rounded-lg border border-brand-border flex items-center gap-4">
-                            <div class="w-2.5 h-2.5 rounded-full bg-brand-gold shadow-[0_0_8px_rgba(251,191,36,0.6)] shrink-0"></div>
-                            <div>
-                                <p class="text-sm font-bold text-slate-200 tracking-wide">200 High-Yield MCQs</p>
-                                <p class="text-[10px] text-slate-500 font-mono uppercase">100% completion required</p>
-                            </div>
-                        </div>
-                        <div class="bg-[#050914] p-3.5 rounded-lg border border-brand-border flex items-center gap-4">
-                            <div class="w-2.5 h-2.5 rounded-full bg-brand-blue shadow-[0_0_8px_rgba(14,165,233,0.6)] shrink-0"></div>
-                            <div>
-                                <p class="text-sm font-bold text-slate-200 tracking-wide">10 Net Hours Focus</p>
-                                <p class="text-[10px] text-slate-500 font-mono uppercase">Strict 9:00 AM Reporting</p>
-                            </div>
-                        </div>
-                        <div class="bg-[#050914] p-3.5 rounded-lg border border-brand-border flex items-center gap-4">
-                            <div class="w-2.5 h-2.5 rounded-full bg-brand-red shadow-[0_0_8px_rgba(239,68,68,0.6)] shrink-0"></div>
-                            <div>
-                                <p class="text-sm font-bold text-slate-200 tracking-wide">Physical Protocol</p>
-                                <p class="text-[10px] text-slate-500 font-mono uppercase">1 Hr Walk + 1 Hr Exercise</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. OFFICIAL MOTTO & EXPORT -->
-                <div class="mt-auto space-y-4">
-                    <div class="border border-brand-gold/30 bg-brand-gold/5 rounded-lg p-5 text-center shadow-[inset_0_0_20px_rgba(251,191,36,0.05)]">
-                        <p class="text-xs font-mono text-brand-gold tracking-[0.15em] leading-relaxed uppercase font-bold">
-                            "REPORT FOR DUTY.<br>COMPLETE TODAY'S SESSION.<br>FUTURE STARTS NOW."
+                    <div class="text-right shrink-0 relative z-10">
+                        <p class="text-[10px] text-slate-400 uppercase tracking-widest font-mono flex items-center justify-end gap-1.5 mb-0.5">
+                            <svg class="w-3.5 h-3.5 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Monthly Base Salary
                         </p>
+                        <p class="text-sm text-brand-green font-black tracking-[0.1em] drop-shadow-[0_0_8px_rgba(16,185,129,0.3)]">$10,000 USD <span class="text-[9px] text-brand-green/60 font-bold tracking-widest ml-1">(PRORATED)</span></p>
                     </div>
                     
-                    <button id="btn-export" class="w-full bg-[#050914] hover:bg-[#0d1326] border border-brand-border text-slate-300 font-bold py-3.5 rounded-lg text-xs font-mono uppercase tracking-widest transition-all shadow-lg hover:border-brand-gold/30 hover:text-brand-gold">
-                        📥 DOWNLOAD CSV LOGS
-                    </button>
-                </div>
-            </aside>
-                        <!-- ==============================================
-                 RIGHT MAIN AREA (Widgets) - 9 Cols
-                 ============================================== -->
-            <main class="xl:col-span-9 space-y-6 xl:space-y-8 flex flex-col h-full">
-                
-                <!-- ROW 1: Execution & Yield -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 xl:gap-8">
+                    <div class="w-px h-12 bg-brand-border shrink-0 relative z-10 shadow-[0_0_5px_rgba(30,41,59,0.8)]"></div>
                     
-                    <!-- Session Logger -->
-                    <div class="titan-panel border-t-4 border-t-brand-blue flex flex-col">
-                        <div class="titan-header px-6 py-4 flex justify-between items-center">
-                            <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Session Logger</h3>
-                            <span class="px-2 py-1 bg-brand-blue/10 text-brand-blue rounded text-[9px] font-mono tracking-widest border border-brand-blue/20">MANUAL COMMIT</span>
+                    <div class="text-left shrink-0 relative z-10">
+                        <p class="text-[10px] text-slate-400 uppercase tracking-widest font-mono flex items-center justify-start gap-1.5 mb-0.5">
+                            <svg class="w-3.5 h-3.5 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                            Promotion Bonus
+                        </p>
+                        <p class="text-sm text-brand-gold font-black tracking-[0.1em] drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]">MBBS SEAT <span class="text-[9px] text-brand-blue font-bold tracking-widest ml-1">(VMMC, ND)</span></p>
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+
+        <!-- HORIZONTAL BREADCRUMB & REAL-TIME INFO BAR -->
+        <div class="w-full bg-[#0d1326] border-b border-brand-border/60 py-2.5 px-6 shadow-md relative z-40">
+            <div class="max-w-[1920px] mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+                <div class="flex items-center gap-2.5 text-[10px] font-mono text-slate-500 uppercase tracking-widest">
+                    <span class="hover:text-slate-300 transition-colors cursor-default">Global_HQ</span>
+                    <span class="text-brand-blue/50">></span>
+                    <span class="hover:text-slate-300 transition-colors cursor-default">Terminals</span>
+                    <span class="text-brand-blue/50">></span>
+                    <span class="text-brand-gold font-bold flex items-center gap-1.5 bg-brand-gold/10 px-2 py-0.5 rounded border border-brand-gold/20">
+                        <div class="w-1.5 h-1.5 rounded-full bg-brand-gold"></div>
+                        Workspace_Alpha
+                    </span>
+                </div>
+                
+                <div class="flex items-center gap-6 text-[10px] font-mono text-slate-400 uppercase tracking-widest">
+                    <span class="flex items-center gap-1.5 bg-[#050914] px-3 py-1 rounded border border-brand-border shadow-inner">
+                        <svg class="w-3.5 h-3.5 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <span id="real-time-date">SYNCING DATE...</span>
+                    </span>
+                    <span class="flex items-center gap-1.5 bg-[#050914] px-3 py-1 rounded border border-brand-border shadow-inner">
+                        <svg class="w-3.5 h-3.5 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span id="real-time-clock">SYNCING TIME...</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN DASHBOARD GRID WRAPPER -->
+        <div class="max-w-[1920px] mx-auto w-full flex-grow p-4 md:p-6 lg:p-8 relative z-0">
+            
+            <!-- Ambient Tech Glows -->
+            <div class="fixed top-[20%] left-[10%] w-[500px] h-[500px] bg-brand-blue/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+            <div class="fixed bottom-[10%] right-[10%] w-[600px] h-[600px] bg-brand-gold/5 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-8 items-start relative z-10">
+                                <!-- ==========================================
+                     PART 3/8: LEFT SIDEBAR (PROFILE & OPERATIONS)
+                     ========================================== -->
+                <aside class="xl:col-span-3 space-y-6 xl:space-y-8 flex flex-col h-full">
+                    
+                    <!-- 1. EXECUTIVE PROFILE CARD -->
+                    <div class="titan-panel overflow-hidden border-t-4 border-t-brand-blue relative group transition-all duration-500 hover:shadow-[0_15px_40px_-10px_rgba(14,165,233,0.3)]">
+                        <!-- Tech Data Overlay -->
+                        <div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity duration-500">
+                            <svg class="w-40 h-40 text-white transform translate-x-8 -translate-y-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
                         </div>
-                        <div class="p-6 flex-grow flex flex-col justify-between">
-                            <div class="flex gap-4 mb-6">
-                                <div class="w-1/2">
-                                    <label class="block text-[10px] text-brand-blue uppercase tracking-widest font-mono mb-2">Hours</label>
-                                    <input type="number" id="log-hrs" min="0" max="24" value="0" class="titan-input w-full px-4 py-3.5 rounded-lg text-2xl text-center font-mono font-black shadow-inner">
-                                </div>
-                                <div class="w-1/2">
-                                    <label class="block text-[10px] text-brand-blue uppercase tracking-widest font-mono mb-2">Minutes</label>
-                                    <input type="number" id="log-mins" min="0" max="59" value="0" step="5" class="titan-input w-full px-4 py-3.5 rounded-lg text-2xl text-center font-mono font-black shadow-inner">
+                        
+                        <div class="p-7 relative z-10 flex flex-col items-center text-center">
+                            <!-- Image Container with Radar Sweep Effect -->
+                            <div class="relative mb-5 group-hover:scale-105 transition-transform duration-500 ease-out">
+                                <div class="absolute inset-0 rounded-xl bg-brand-gold/20 blur-xl group-hover:bg-brand-blue/30 transition-colors duration-500"></div>
+                                <img src="photo.jpg" alt="Aman Jha" onerror="this.outerHTML='<div class=\'w-28 h-28 rounded-xl bg-[#050914] border-2 border-brand-gold flex items-center justify-center text-4xl font-black font-mono text-brand-gold shadow-[0_0_25px_rgba(251,191,36,0.25)]\'>AJ</div>'" class="w-28 h-28 rounded-xl border-[3px] border-brand-gold object-cover bg-[#050914] shadow-[0_0_30px_rgba(251,191,36,0.2)] relative z-10">
+                                <!-- Secure Status Indicator -->
+                                <div class="absolute -bottom-3 -right-3 bg-[#0d1326] p-1.5 rounded-full z-20">
+                                    <div class="w-4 h-4 bg-brand-green rounded-full shadow-[0_0_12px_rgba(16,185,129,1)] animate-pulse border border-emerald-200"></div>
                                 </div>
                             </div>
-                            <button id="btn-log-session" class="w-full bg-brand-blue/10 hover:bg-brand-blue hover:text-[#050914] text-brand-blue border border-brand-blue/30 py-4 rounded-lg text-xs font-mono uppercase tracking-widest transition-all font-black mt-auto">
-                                COMMIT TIME TO YIELD
-                            </button>
+                            
+                            <h2 class="text-2xl font-black text-white uppercase tracking-[0.15em] drop-shadow-lg mt-2">Aman Jha</h2>
+                            
+                            <div class="mt-3 flex flex-col items-center gap-2 w-full">
+                                <div class="bg-[#050914] px-4 py-1.5 rounded-md border border-brand-border shadow-inner w-full flex justify-between items-center">
+                                    <span class="text-[9px] text-slate-500 font-mono tracking-widest uppercase">EMP_ID</span>
+                                    <span class="text-[11px] text-brand-gold font-mono tracking-widest font-bold">NPSC-2027-001</span>
+                                </div>
+                                <div class="bg-[#050914] px-4 py-1.5 rounded-md border border-brand-border shadow-inner w-full flex justify-between items-center">
+                                    <span class="text-[9px] text-slate-500 font-mono tracking-widest uppercase">Rank</span>
+                                    <span class="text-[11px] text-brand-blue font-mono tracking-widest font-bold">JR. RSCH ASSOC.</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Daily Yield Metrics -->
-                    <div class="titan-panel border-t-4 border-t-brand-gold flex flex-col">
+                    <!-- 2. SECURE DUTY ROSTER (PUNCH-IN) -->
+                    <div class="titan-panel border-t-4 border-t-brand-green flex flex-col transition-all duration-500 hover:shadow-[0_15px_40px_-10px_rgba(16,185,129,0.15)]">
                         <div class="titan-header px-6 py-4 flex justify-between items-center">
-                            <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Daily Yield Metrics</h3>
-                            <span class="px-2 py-1 bg-brand-gold/10 text-brand-gold rounded text-[9px] font-mono tracking-widest border border-brand-gold/20">AUTO-RESETS AT 00:00</span>
+                            <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono flex items-center gap-2">
+                                <svg class="w-4 h-4 text-brand-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                                Duty Roster
+                            </h3>
+                            <span id="current-day-badge" class="px-2.5 py-1 bg-[#050914] border border-brand-green/40 rounded text-[9px] text-brand-green font-mono uppercase font-black shadow-[0_0_15px_rgba(16,185,129,0.15)]">--</span>
                         </div>
-                        <div class="p-6 flex-grow">
-                            <!-- Hours Progress -->
-                            <div class="mb-6">
-                                <div class="flex justify-between text-xs font-mono mb-2">
-                                    <span class="text-slate-400 uppercase tracking-widest">Focus Hrs (Target: 10)</span>
-                                    <span id="display-hours" class="text-brand-blue font-black text-sm tracking-wide">0.0 / 10.0</span>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div id="weekly-grid" class="space-y-2.5 mb-6 flex-grow">
+                                <!-- JS will generate Monday-Saturday grid here -->
+                            </div>
+                            <button id="btn-punch-in" class="w-full bg-gradient-to-r from-brand-green to-emerald-500 hover:from-emerald-400 hover:to-emerald-300 text-[#050914] font-black py-4.5 rounded-lg text-[13px] font-mono uppercase tracking-[0.15em] transition-all shadow-[0_0_25px_rgba(16,185,129,0.3)] hover:shadow-[0_0_35px_rgba(16,185,129,0.5)] transform hover:-translate-y-0.5 border border-emerald-300/50">
+                                REPORT FOR TODAY'S DUTY
+                            </button>
+                            <div class="mt-4 flex items-center justify-center gap-1.5 text-[9px] text-slate-500 font-mono uppercase tracking-widest bg-[#050914] py-2 rounded-md border border-brand-border">
+                                <svg class="w-3 h-3 text-brand-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                                Time Locks Permanently
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. NON-NEGOTIABLE DIRECTIVES -->
+                    <div class="titan-panel border-t-4 border-t-brand-gold">
+                        <div class="titan-header px-6 py-4">
+                            <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono flex items-center gap-2">
+                                <svg class="w-4 h-4 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                                Core Directives
+                            </h3>
+                        </div>
+                        <div class="p-6 space-y-3.5">
+                            <div class="bg-[#050914] p-4 rounded-lg border border-brand-border flex items-center gap-4 hover:border-brand-gold/30 transition-colors group">
+                                <div class="w-10 h-10 rounded bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center shrink-0 group-hover:bg-brand-gold/20 transition-colors">
+                                    <span class="text-brand-gold font-black font-mono text-xs">01</span>
                                 </div>
-                                <div class="w-full bg-[#050914] rounded-full h-2.5 overflow-hidden border border-brand-border shadow-inner">
-                                    <div id="bar-hours" class="bg-brand-blue h-full transition-all duration-1000 w-0 shadow-[0_0_10px_rgba(14,165,233,0.8)] relative"></div>
+                                <div>
+                                    <p class="text-sm font-black text-slate-200 tracking-wide uppercase">200 High-Yield MCQs</p>
+                                    <p class="text-[10px] text-slate-500 font-mono uppercase tracking-wider mt-0.5">100% completion required</p>
                                 </div>
                             </div>
-                            
-                            <!-- MCQs Progress -->
-                            <div class="mb-7">
-                                <div class="flex justify-between text-xs font-mono mb-2">
-                                    <span class="text-slate-400 uppercase tracking-widest">MCQs (Target: 200)</span>
-                                    <span id="display-mcqs" class="text-brand-gold font-black text-sm tracking-wide">0 / 200</span>
+                            <div class="bg-[#050914] p-4 rounded-lg border border-brand-border flex items-center gap-4 hover:border-brand-blue/30 transition-colors group">
+                                <div class="w-10 h-10 rounded bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center shrink-0 group-hover:bg-brand-blue/20 transition-colors">
+                                    <span class="text-brand-blue font-black font-mono text-xs">02</span>
                                 </div>
-                                <div class="w-full bg-[#050914] rounded-full h-2.5 overflow-hidden border border-brand-border shadow-inner">
-                                    <div id="bar-mcqs" class="bg-brand-gold h-full transition-all duration-1000 w-0 shadow-[0_0_10px_rgba(251,191,36,0.8)] relative"></div>
+                                <div>
+                                    <p class="text-sm font-black text-slate-200 tracking-wide uppercase">10 Net Hours Focus</p>
+                                    <p class="text-[10px] text-slate-500 font-mono uppercase tracking-wider mt-0.5">Strict 9:00 AM Reporting</p>
                                 </div>
                             </div>
+                            <div class="bg-[#050914] p-4 rounded-lg border border-brand-border flex items-center gap-4 hover:border-brand-red/30 transition-colors group">
+                                <div class="w-10 h-10 rounded bg-brand-red/10 border border-brand-red/20 flex items-center justify-center shrink-0 group-hover:bg-brand-red/20 transition-colors">
+                                    <span class="text-brand-red font-black font-mono text-xs">03</span>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-black text-slate-200 tracking-wide uppercase">Physical Protocol</p>
+                                    <p class="text-[10px] text-slate-500 font-mono uppercase tracking-wider mt-0.5">1 Hr Walk + 1 Hr Exercise</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. OFFICIAL MOTTO & EXPORT -->
+                    <div class="mt-auto space-y-4">
+                        <div class="border-y border-brand-gold/20 bg-gradient-to-r from-transparent via-brand-gold/10 to-transparent py-5 px-2 text-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmYmJmMjQiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')] opacity-50"></div>
+                            <p class="text-xs font-mono text-brand-gold tracking-[0.2em] leading-loose uppercase font-black relative z-10 drop-shadow-[0_0_10px_rgba(251,191,36,0.3)]">
+                                "REPORT FOR DUTY.<br>COMPLETE TODAY'S SESSION.<br>FUTURE STARTS NOW."
+                            </p>
+                        </div>
+                        
+                        <button id="btn-export" class="w-full bg-[#0d1326] hover:bg-[#050914] border-2 border-brand-border text-slate-300 font-bold py-4 rounded-lg text-[11px] font-mono uppercase tracking-widest transition-all shadow-lg hover:border-brand-gold/50 hover:text-brand-gold hover:shadow-[0_0_20px_rgba(251,191,36,0.1)] flex justify-center items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            EXTRACT CSV SECURE LOGS
+                        </button>
+                    </div>
+                </aside>
+                                <!-- ==========================================
+                     PART 4/8: RIGHT MAIN AREA (ROW 1: YIELD & LOGGER)
+                     ========================================== -->
+                <main class="xl:col-span-9 space-y-6 xl:space-y-8 flex flex-col h-full relative z-10">
+                    
+                    <!-- ROW 1: EXECUTION & YIELD ENGINE -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 xl:gap-8">
+                        
+                        <!-- MODULE A: SESSION LOGGER -->
+                        <div class="titan-panel border-t-4 border-t-brand-blue flex flex-col transition-all duration-500 hover:shadow-[0_15px_40px_-10px_rgba(14,165,233,0.15)] group relative overflow-hidden">
+                            <!-- Background Accent -->
+                            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiMzOGJkZjgiIGZpbGwtb3BhY2l0eT0iMC4wMiIvPjwvc3ZnPg==')] opacity-50 pointer-events-none"></div>
                             
-                            <!-- Quick Add MCQs -->
-                            <div class="flex gap-3">
-                                <input type="number" id="add-mcqs-input" placeholder="Qty" min="1" class="titan-input w-24 px-3 py-3 rounded-lg text-sm text-center font-mono font-bold">
-                                <button id="btn-add-mcqs" class="flex-grow bg-brand-gold/10 hover:bg-brand-gold hover:text-[#050914] text-brand-gold border border-brand-gold/30 py-3 rounded-lg text-xs font-mono uppercase tracking-widest transition-all font-black">
-                                    QUICK ADD MCQs
+                            <div class="titan-header px-6 py-5 flex justify-between items-center relative z-10">
+                                <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono flex items-center gap-2.5">
+                                    <svg class="w-4 h-4 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    Session Logger
+                                </h3>
+                                <span class="px-2.5 py-1 bg-brand-blue/10 text-brand-blue rounded border border-brand-blue/30 text-[9px] font-mono tracking-widest font-bold shadow-[0_0_10px_rgba(14,165,233,0.1)]">MANUAL COMMIT</span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col justify-between relative z-10">
+                                
+                                <div class="flex gap-5 mb-8">
+                                    <!-- Hours Input -->
+                                    <div class="w-1/2 group-hover:transform group-hover:-translate-y-1 transition-transform duration-300">
+                                        <label class="block text-[10px] text-slate-400 uppercase tracking-widest font-mono mb-2.5 flex items-center gap-1.5">
+                                            <div class="w-1.5 h-1.5 rounded-full bg-brand-blue shadow-[0_0_5px_rgba(14,165,233,0.8)]"></div>
+                                            Hours
+                                        </label>
+                                        <div class="relative">
+                                            <input type="number" id="log-hrs" min="0" max="24" value="0" class="titan-input w-full px-4 py-4.5 rounded-lg text-3xl text-center font-mono font-black shadow-inner focus:shadow-[0_0_20px_rgba(14,165,233,0.25)]">
+                                            <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+                                                <span class="text-slate-600 font-mono text-xs font-bold">HR</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Minutes Input -->
+                                    <div class="w-1/2 group-hover:transform group-hover:-translate-y-1 transition-transform duration-300 delay-75">
+                                        <label class="block text-[10px] text-slate-400 uppercase tracking-widest font-mono mb-2.5 flex items-center gap-1.5">
+                                            <div class="w-1.5 h-1.5 rounded-full bg-brand-blue shadow-[0_0_5px_rgba(14,165,233,0.8)]"></div>
+                                            Minutes
+                                        </label>
+                                        <div class="relative">
+                                            <input type="number" id="log-mins" min="0" max="59" value="0" step="5" class="titan-input w-full px-4 py-4.5 rounded-lg text-3xl text-center font-mono font-black shadow-inner focus:shadow-[0_0_20px_rgba(14,165,233,0.25)]">
+                                            <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+                                                <span class="text-slate-600 font-mono text-xs font-bold">MIN</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button id="btn-log-session" class="w-full bg-[#050914] hover:bg-brand-blue border-2 border-brand-blue/30 hover:border-brand-blue text-brand-blue hover:text-[#050914] py-4 rounded-lg text-sm font-mono uppercase tracking-[0.2em] transition-all font-black mt-auto shadow-[0_0_15px_rgba(14,165,233,0.1)] hover:shadow-[0_0_30px_rgba(14,165,233,0.4)]">
+                                    COMMIT TIME TO YIELD
                                 </button>
                             </div>
                         </div>
-                    </div>
 
-                </div>
-
-                <!-- ROW 2: Sunday QA Analytics -->
-                <div class="titan-panel border-t-4 border-t-brand-blue">
-                    <div class="titan-header px-6 py-4 flex justify-between items-center">
-                        <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Sunday QA Trajectory</h3>
-                        <span class="text-[9px] text-slate-400 font-mono tracking-widest uppercase">Target 690+ Verification</span>
-                    </div>
-                    <div class="p-6">
-                        <div class="w-full h-64 sm:h-72 bg-[#050914] rounded-lg border border-brand-border p-4 relative shadow-inner">
-                            <canvas id="qa-chart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ROW 3: Audit Log Table -->
-                <div class="titan-panel border-t-4 border-t-brand-gold flex-grow flex flex-col">
-                    <div class="titan-header px-6 py-4">
-                        <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Official Mock Audit Log</h3>
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow">
-                        <!-- Log Input -->
-                        <div class="flex flex-col md:flex-row gap-4 mb-6 bg-[#050914] p-4 rounded-lg border border-brand-border shadow-inner">
-                            <input type="text" id="audit-module" placeholder="MODULE ID (e.g., CST-1)" class="titan-input px-4 py-3 rounded-lg text-sm font-mono uppercase font-bold flex-grow">
-                            <input type="number" id="audit-score" placeholder="SCORE (0-720)" class="titan-input px-4 py-3 rounded-lg text-sm font-mono font-bold w-full md:w-40 text-center">
-                            <button id="btn-add-audit" class="bg-brand-green hover:bg-emerald-400 text-[#050914] font-black px-8 py-3 rounded-lg text-xs font-mono uppercase tracking-widest transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)] whitespace-nowrap">
-                                LOG RESULT
-                            </button>
-                        </div>
-
-                        <!-- Table -->
-                        <div class="overflow-x-auto rounded-lg border border-brand-border flex-grow bg-[#050914] shadow-inner">
-                            <table class="w-full text-left border-collapse whitespace-nowrap font-mono text-xs">
-                                <thead>
-                                    <tr class="bg-[#0d1326] text-brand-gold tracking-widest uppercase border-b border-brand-border">
-                                        <th class="px-5 py-4 font-bold">Date Executed</th>
-                                        <th class="px-5 py-4 font-bold">Module ID</th>
-                                        <th class="px-5 py-4 font-bold">Score</th>
-                                        <th class="px-5 py-4 font-bold">Status</th>
-                                        <th class="px-5 py-4 font-bold text-center">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="audit-table-body" class="divide-y divide-brand-border">
-                                    <!-- Populated by JS -->
-                                </tbody>
-                            </table>
-                            <div id="empty-state" class="p-12 text-center text-slate-600 text-xs font-mono uppercase tracking-widest hidden">
-                                NO RECORDS LOGGED IN SECURE VAULT.
+                        <!-- MODULE B: DAILY YIELD METRICS -->
+                        <div class="titan-panel border-t-4 border-t-brand-gold flex flex-col transition-all duration-500 hover:shadow-[0_15px_40px_-10px_rgba(251,191,36,0.15)] group relative overflow-hidden">
+                            <!-- Background Accent -->
+                            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmYmJmMjQiIGZpbGwtb3BhY2l0eT0iMC4wMiIvPjwvc3ZnPg==')] opacity-50 pointer-events-none"></div>
+                            
+                            <div class="titan-header px-6 py-5 flex justify-between items-center relative z-10">
+                                <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono flex items-center gap-2.5">
+                                    <svg class="w-4 h-4 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                    Daily Yield Metrics
+                                </h3>
+                                <span class="px-2.5 py-1 bg-brand-gold/10 text-brand-gold rounded border border-brand-gold/30 text-[9px] font-mono tracking-widest font-bold shadow-[0_0_10px_rgba(251,191,36,0.1)]">AUTO-RESETS AT 00:00</span>
+                            </div>
+                            <div class="p-6 flex-grow flex flex-col relative z-10">
+                                
+                                <!-- Hours Progress Component -->
+                                <div class="mb-6 bg-[#050914] p-4.5 rounded-lg border border-brand-border shadow-inner">
+                                    <div class="flex justify-between items-end text-xs font-mono mb-3">
+                                        <div class="flex flex-col gap-1">
+                                            <span class="text-slate-500 uppercase tracking-widest text-[9px]">Metric 01</span>
+                                            <span class="text-slate-300 uppercase font-bold tracking-wide">Focus Hrs (Target: 10)</span>
+                                        </div>
+                                        <span id="display-hours" class="text-brand-blue font-black text-lg tracking-wider drop-shadow-[0_0_8px_rgba(14,165,233,0.5)]">0.0 / 10.0</span>
+                                    </div>
+                                    <div class="w-full bg-[#0d1326] rounded-full h-3.5 overflow-hidden border border-[#1e293b] shadow-inner p-0.5">
+                                        <div id="bar-hours" class="bg-gradient-to-r from-blue-600 to-brand-blue rounded-full h-full transition-all duration-1000 w-0 shadow-[0_0_15px_rgba(14,165,233,0.8)] relative">
+                                            <div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 animate-pulse transition-opacity duration-300"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- MCQs Progress Component -->
+                                <div class="mb-7 bg-[#050914] p-4.5 rounded-lg border border-brand-border shadow-inner">
+                                    <div class="flex justify-between items-end text-xs font-mono mb-3">
+                                        <div class="flex flex-col gap-1">
+                                            <span class="text-slate-500 uppercase tracking-widest text-[9px]">Metric 02</span>
+                                            <span class="text-slate-300 uppercase font-bold tracking-wide">MCQs (Target: 200)</span>
+                                        </div>
+                                        <span id="display-mcqs" class="text-brand-gold font-black text-lg tracking-wider drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]">0 / 200</span>
+                                    </div>
+                                    <div class="w-full bg-[#0d1326] rounded-full h-3.5 overflow-hidden border border-[#1e293b] shadow-inner p-0.5">
+                                        <div id="bar-mcqs" class="bg-gradient-to-r from-yellow-600 to-brand-gold rounded-full h-full transition-all duration-1000 w-0 shadow-[0_0_15px_rgba(251,191,36,0.8)] relative">
+                                            <div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 animate-pulse transition-opacity duration-300"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Quick Add MCQs Engine -->
+                                <div class="flex gap-4 mt-auto">
+                                    <div class="relative w-28 shrink-0">
+                                        <input type="number" id="add-mcqs-input" placeholder="QTY" min="1" class="titan-input w-full h-full px-4 py-4 rounded-lg text-lg text-center font-mono font-black shadow-inner border-brand-border focus:border-brand-gold">
+                                    </div>
+                                    <button id="btn-add-mcqs" class="flex-grow bg-gradient-to-r from-brand-gold to-yellow-500 hover:from-yellow-400 hover:to-yellow-300 text-[#050914] border border-yellow-300 py-4 rounded-lg text-[13px] font-mono uppercase tracking-[0.15em] transition-all font-black shadow-[0_0_20px_rgba(251,191,36,0.2)] hover:shadow-[0_0_30px_rgba(251,191,36,0.4)]">
+                                        QUICK ADD MCQs
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-                
-            </main>
 
-        </div> <!-- End of 12-col grid -->
-    </div> <!-- End of main dashboard container -->
-    <!-- ==========================================
-         JAVASCRIPT ENGINE (TITAN V8.0 SECURE)
+                    </div>
+                                        <!-- ==========================================
+                         PART 5/8: RIGHT MAIN AREA (ROW 2: ANALYTICS)
+                         ========================================== -->
+                    <!-- ROW 2: SUNDAY QA ANALYTICS TRAJECTORY -->
+                    <div class="titan-panel border-t-4 border-t-brand-blue flex flex-col transition-all duration-500 hover:shadow-[0_15px_40px_-10px_rgba(14,165,233,0.1)] group relative overflow-hidden mt-2">
+                        
+                        <!-- Decorative Tech Background -->
+                        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgc3Ryb2tlPSIjMWUyOTNiIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNSI+PHBhdGggZD0iTTAgNDBoNDBWMEgwem0yMCAwdi0yMGgyMCIvPjwvZz48L3N2Zz4=')] opacity-20 pointer-events-none transition-opacity duration-700 group-hover:opacity-40"></div>
+                        
+                        <div class="titan-header px-6 py-5 flex justify-between items-center relative z-10 border-b border-brand-border bg-[#0a0f1d]/80 backdrop-blur-md">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded bg-brand-blue/10 border border-brand-blue/30 flex items-center justify-center shadow-[0_0_10px_rgba(14,165,233,0.2)]">
+                                    <svg class="w-4 h-4 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Sunday QA Analytics Trajectory</h3>
+                                    <p class="text-[9px] text-brand-blue font-mono tracking-widest mt-0.5 uppercase">Performance Curve & Accuracy Mapping</p>
+                                </div>
+                            </div>
+                            <div class="hidden sm:flex gap-2">
+                                <span class="px-3 py-1.5 bg-brand-red/10 text-brand-red rounded border border-brand-red/30 text-[9px] font-mono tracking-widest font-bold flex items-center gap-1.5 shadow-[0_0_10px_rgba(239,68,68,0.1)]">
+                                    <div class="w-1.5 h-1.5 bg-brand-red rounded-full animate-pulse"></div>
+                                    LIVE TRACKING
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex-grow flex flex-col relative z-10 space-y-5">
+                            
+                            <!-- Top Analytics Stats Bar -->
+                            <div class="grid grid-cols-3 gap-4 border border-brand-border bg-[#050914]/80 p-3 rounded-lg shadow-inner">
+                                <div class="text-center border-r border-brand-border/50">
+                                    <p class="text-[9px] text-slate-500 uppercase tracking-widest font-mono mb-1">Target Threshold</p>
+                                    <p class="text-lg font-black text-brand-gold tracking-widest drop-shadow-[0_0_5px_rgba(251,191,36,0.5)]">690<span class="text-xs text-brand-gold/60">+</span></p>
+                                </div>
+                                <div class="text-center border-r border-brand-border/50">
+                                    <p class="text-[9px] text-slate-500 uppercase tracking-widest font-mono mb-1">Max Score</p>
+                                    <p class="text-lg font-black text-white tracking-widest">720</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-[9px] text-slate-500 uppercase tracking-widest font-mono mb-1">Goal Status</p>
+                                    <p class="text-lg font-black text-brand-blue tracking-widest drop-shadow-[0_0_5px_rgba(14,165,233,0.5)]">VMMC</p>
+                                </div>
+                            </div>
+
+                            <!-- Chart Canvas Container -->
+                            <div class="w-full h-72 sm:h-80 bg-[#050914] rounded-lg border border-brand-border p-4 relative shadow-inner group/canvas overflow-hidden">
+                                
+                                <!-- Sci-Fi HUD Corners -->
+                                <div class="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-brand-blue/50 pointer-events-none transition-all duration-300 group-hover/canvas:border-brand-gold group-hover/canvas:w-6 group-hover/canvas:h-6"></div>
+                                <div class="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-brand-blue/50 pointer-events-none transition-all duration-300 group-hover/canvas:border-brand-gold group-hover/canvas:w-6 group-hover/canvas:h-6"></div>
+                                <div class="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-brand-blue/50 pointer-events-none transition-all duration-300 group-hover/canvas:border-brand-gold group-hover/canvas:w-6 group-hover/canvas:h-6"></div>
+                                <div class="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-brand-blue/50 pointer-events-none transition-all duration-300 group-hover/canvas:border-brand-gold group-hover/canvas:w-6 group-hover/canvas:h-6"></div>
+                                
+                                <!-- Target 690 Line Overlay (Visual Only) -->
+                                <div class="absolute left-10 right-4 top-[15%] h-px bg-brand-gold/20 border-t border-dashed border-brand-gold/40 pointer-events-none z-0 flex justify-end items-start pr-2 pt-1">
+                                    <span class="text-[8px] text-brand-gold/60 font-mono tracking-widest uppercase">Target Line (690)</span>
+                                </div>
+
+                                <!-- Actual Chart.js Canvas -->
+                                <div class="relative z-10 w-full h-full">
+                                    <canvas id="qa-chart"></canvas>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                                        <!-- ==========================================
+                         PART 6/8: RIGHT MAIN AREA (ROW 3: AUDIT LOG)
+                         ========================================== -->
+                    <!-- ROW 3: OFFICIAL MOCK AUDIT LOG & SECURE VAULT -->
+                    <div class="titan-panel border-t-4 border-t-brand-gold flex-grow flex flex-col transition-all duration-500 hover:shadow-[0_15px_40px_-10px_rgba(251,191,36,0.15)] relative overflow-hidden mt-2">
+                        
+                        <div class="titan-header px-6 py-5 flex justify-between items-center relative z-10 border-b border-brand-border bg-[#0a0f1d]/90">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center shadow-[0_0_10px_rgba(251,191,36,0.2)]">
+                                    <svg class="w-4 h-4 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Official Mock Audit Log</h3>
+                                    <p class="text-[9px] text-brand-gold font-mono tracking-widest mt-0.5 uppercase">Performance Execution Vault</p>
+                                </div>
+                            </div>
+                            <span class="hidden sm:inline-block px-3 py-1.5 bg-[#050914] border border-slate-600 rounded text-[9px] font-mono tracking-widest font-bold text-slate-400">
+                                DB_STATUS: SECURE
+                            </span>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow relative z-10">
+                            
+                            <!-- Tactical Input Bar -->
+                            <div class="flex flex-col md:flex-row gap-4 mb-6 bg-[#050914]/80 p-5 rounded-lg border border-brand-border shadow-[inset_0_0_20px_rgba(0,0,0,0.5)] relative">
+                                <div class="absolute left-0 top-0 bottom-0 w-1 bg-brand-gold rounded-l-lg"></div>
+                                
+                                <div class="relative flex-grow group/input">
+                                    <label class="absolute -top-2 left-3 bg-[#050914] px-1 text-[8px] text-brand-gold uppercase tracking-widest font-mono font-bold z-10">Module ID</label>
+                                    <input type="text" id="audit-module" placeholder="E.G., CST-01, BIO-FULL" class="titan-input w-full px-4 py-3.5 rounded-lg text-sm font-mono uppercase font-bold focus:shadow-[0_0_15px_rgba(251,191,36,0.15)]">
+                                </div>
+                                
+                                <div class="relative w-full md:w-48 group/input">
+                                    <label class="absolute -top-2 left-3 bg-[#050914] px-1 text-[8px] text-brand-gold uppercase tracking-widest font-mono font-bold z-10">Score</label>
+                                    <input type="number" id="audit-score" placeholder="0-720" min="0" max="720" class="titan-input w-full px-4 py-3.5 rounded-lg text-sm font-mono font-bold text-center focus:shadow-[0_0_15px_rgba(251,191,36,0.15)]">
+                                </div>
+                                
+                                <button id="btn-add-audit" class="bg-gradient-to-r from-brand-green to-emerald-500 hover:from-emerald-400 hover:to-emerald-300 text-[#050914] font-black px-8 py-3.5 rounded-lg text-xs font-mono uppercase tracking-[0.15em] transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)] hover:shadow-[0_0_25px_rgba(16,185,129,0.4)] whitespace-nowrap transform hover:-translate-y-0.5 border border-emerald-300/50">
+                                    LOG RESULT
+                                </button>
+                            </div>
+
+                            <!-- The Secure Vault Table -->
+                            <div class="overflow-x-auto rounded-lg border border-brand-border flex-grow bg-[#050914] shadow-inner relative">
+                                <table class="w-full text-left border-collapse whitespace-nowrap font-mono text-xs">
+                                    <thead>
+                                        <tr class="bg-[#0d1326] text-slate-400 tracking-widest uppercase border-b-2 border-brand-border/80">
+                                            <th class="px-5 py-4 font-bold text-[10px]">Date Executed</th>
+                                            <th class="px-5 py-4 font-bold text-[10px] text-brand-gold">Module ID</th>
+                                            <th class="px-5 py-4 font-bold text-[10px]">Score</th>
+                                            <th class="px-5 py-4 font-bold text-[10px]">Status</th>
+                                            <th class="px-5 py-4 font-bold text-[10px] text-center">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="audit-table-body" class="divide-y divide-brand-border/50">
+                                        <!-- Rows Populated by JS -->
+                                    </tbody>
+                                </table>
+                                
+                                <!-- Empty State -->
+                                <div id="empty-state" class="absolute inset-0 flex flex-col items-center justify-center p-12 text-center bg-[#050914] hidden z-20">
+                                    <svg class="w-12 h-12 text-slate-700 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                    <p class="text-slate-500 text-[11px] font-mono uppercase tracking-widest font-bold">NO RECORDS LOGGED IN SECURE VAULT</p>
+                                    <p class="text-slate-600 text-[9px] font-mono mt-2">Initialize a mock test to begin tracking.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    
+                </main>
+
+            </div> <!-- END: 12-col grid -->
+        </div> <!-- END: main dashboard max-w wrapper -->
+    </div> <!-- END: #app-dashboard wrapper -->
+
+        <!-- ==========================================
+         PART 7/8: TITAN JAVASCRIPT ENGINE (CORE & AUTH)
          ========================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- CONSTANTS & STATE ---
+            const VALID_CREDS = ["NPSC-2027-001", "NPSC2027001"];
             const STORAGE_DAILY = 'npsc_v8_daily';
             const STORAGE_WEEKLY = 'npsc_v8_weekly';
             const STORAGE_MOCKS = 'npsc_v8_mocks';
@@ -351,22 +628,83 @@
             let weeklyPunch = loadWeeklyPunch();
             let mockHistory = JSON.parse(localStorage.getItem(STORAGE_MOCKS)) || [];
             let chartInstance = null;
+            let codeReader = null;
 
             // --- HIGH-END AUDIO FEEDBACK ---
-            function playBeep() {
+            function playBeep(type = 'success') {
                 try {
                     const ctx = new (window.AudioContext || window.webkitAudioContext)();
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
-                    osc.frequency.setValueAtTime(1200, ctx.currentTime);
+                    osc.type = type === 'error' ? 'sawtooth' : 'sine';
+                    osc.frequency.setValueAtTime(type === 'error' ? 300 : 1200, ctx.currentTime);
+                    if(type === 'error') osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.2);
                     gain.gain.setValueAtTime(0.05, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.15);
                     osc.connect(gain); gain.connect(ctx.destination);
-                    osc.start(); osc.stop(ctx.currentTime + 0.1);
+                    osc.start(); osc.stop(ctx.currentTime + 0.15);
                 } catch(e) {}
             }
 
-            // --- 1. SECURE WEEKLY PUNCH-IN (MON-SAT) ---
+            // --- REAL-TIME CLOCK SYNC ---
+            function updateClock() {
+                const now = new Date();
+                const dateOpts = { weekday: 'short', year: 'numeric', month: 'short', day: '2-digit' };
+                const dateEl = document.getElementById('real-time-date');
+                const clockEl = document.getElementById('real-time-clock');
+                if(dateEl) dateEl.textContent = now.toLocaleDateString('en-US', dateOpts).toUpperCase();
+                if(clockEl) clockEl.textContent = now.toLocaleTimeString('en-US', { hour12: false }) + ' HRS';
+            }
+            setInterval(updateClock, 1000);
+            updateClock();
+
+            // --- AUTHENTICATION & BIOMETRIC SCANNER (RESTORED) ---
+            const overlay = document.getElementById('login-overlay');
+            const dashboard = document.getElementById('app-dashboard');
+            const authInput = document.getElementById('auth-input');
+            const loginBtn = document.getElementById('login-btn');
+            const loginError = document.getElementById('login-error');
+
+            function initScanner() {
+                codeReader = new ZXing.BrowserMultiFormatReader();
+                codeReader.listVideoInputDevices().then(devices => {
+                    if (devices.length > 0) {
+                        codeReader.decodeFromVideoDevice(null, 'scanner-video', (res) => {
+                            if (res) handleAuth(res.getText());
+                        }).then(() => {
+                            document.getElementById('scanner-placeholder').classList.add('hidden');
+                            document.getElementById('scanner-video').classList.remove('hidden');
+                            document.getElementById('scan-animation').classList.remove('hidden');
+                        }).catch(e => console.log("Scanner init log:", e));
+                    }
+                }).catch(e => console.log("Camera access log:", e));
+            }
+
+            function handleAuth(code) {
+                if (VALID_CREDS.includes(code.trim().toUpperCase())) {
+                    playBeep('success');
+                    if (codeReader) codeReader.reset();
+                    overlay.style.opacity = '0';
+                    setTimeout(() => {
+                        overlay.classList.add('hidden');
+                        dashboard.classList.remove('hidden');
+                        renderWeeklyGrid();
+                        updateDailyUI();
+                        if(typeof renderTable === 'function') renderTable();
+                        if(typeof initChart === 'function') initChart();
+                    }, 500);
+                } else {
+                    playBeep('error');
+                    loginError.classList.remove('hidden');
+                    setTimeout(() => loginError.classList.add('hidden'), 3000);
+                }
+            }
+
+            loginBtn.addEventListener('click', () => handleAuth(authInput.value));
+            authInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleAuth(authInput.value); });
+            initScanner();
+
+            // --- WEEKLY PUNCH-IN (MON-SAT SECURE LOCK) ---
             const WEEK_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
             function getWeekKey() {
@@ -379,81 +717,68 @@
             }
 
             function loadWeeklyPunch() {
-                const currentWeek = getWeekKey();
+                const wk = getWeekKey();
                 let stored = JSON.parse(localStorage.getItem(STORAGE_WEEKLY));
-                if (!stored || stored.weekKey !== currentWeek) {
-                    const newWeekly = {
-                        weekKey: currentWeek,
-                        records: { Monday: null, Tuesday: null, Wednesday: null, Thursday: null, Friday: null, Saturday: null }
-                    };
-                    localStorage.setItem(STORAGE_WEEKLY, JSON.stringify(newWeekly));
-                    return newWeekly;
+                if (!stored || stored.weekKey !== wk) {
+                    const fresh = { weekKey: wk, records: { Monday: null, Tuesday: null, Wednesday: null, Thursday: null, Friday: null, Saturday: null } };
+                    localStorage.setItem(STORAGE_WEEKLY, JSON.stringify(fresh));
+                    return fresh;
                 }
                 return stored;
             }
 
             function renderWeeklyGrid() {
-                const gridContainer = document.getElementById('weekly-grid');
+                const grid = document.getElementById('weekly-grid');
                 const badge = document.getElementById('current-day-badge');
-                gridContainer.innerHTML = '';
+                if(!grid) return;
+                grid.innerHTML = '';
 
-                const todayIndex = new Date().getDay(); 
-                const daysMapNum = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday' };
-                const currentDayName = daysMapNum[todayIndex] || 'Sunday';
-
-                badge.textContent = currentDayName.toUpperCase();
+                const todayIdx = new Date().getDay(); 
+                const mapNum = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday' };
+                const currentDay = mapNum[todayIdx] || 'Sunday';
+                if(badge) badge.textContent = currentDay.toUpperCase();
 
                 WEEK_DAYS.forEach(day => {
                     const timeVal = weeklyPunch.records[day];
-                    const isToday = (day === currentDayName);
-                    
+                    const isToday = (day === currentDay);
                     const row = document.createElement('div');
-                    row.className = `flex justify-between items-center p-3 rounded-lg border ${isToday ? 'bg-brand-blue/10 border-brand-blue/40 text-white shadow-inner' : 'bg-[#050914] border-brand-border text-slate-500'}`;
-                    
+                    row.className = `flex justify-between items-center p-3.5 rounded-lg border transition-all duration-300 ${isToday ? 'bg-brand-blue/10 border-brand-blue/40 text-white shadow-[inset_0_0_15px_rgba(14,165,233,0.15)]' : 'bg-[#050914] border-brand-border text-slate-500'}`;
                     row.innerHTML = `
-                        <span class="text-[11px] font-black tracking-widest ${isToday ? 'text-brand-blue' : ''}">${day.toUpperCase()}</span>
-                        <span class="font-mono text-[11px] tracking-wider ${timeVal ? 'text-brand-green font-bold' : 'text-slate-600'}">${timeVal ? timeVal : '--:--'}</span>
+                        <span class="text-[11px] font-black tracking-[0.1em] ${isToday ? 'text-brand-blue' : ''}">${day.toUpperCase()}</span>
+                        <span class="font-mono text-[11px] tracking-wider ${timeVal ? 'text-brand-green font-bold drop-shadow-[0_0_8px_rgba(16,185,129,0.8)]' : 'text-slate-600'}">${timeVal ? timeVal : '--:--'}</span>
                     `;
-                    gridContainer.appendChild(row);
+                    grid.appendChild(row);
                 });
             }
 
             document.getElementById('btn-punch-in').addEventListener('click', () => {
-                const todayIndex = new Date().getDay();
-                const daysMapNum = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday' };
-                const currentDayName = daysMapNum[todayIndex];
+                const todayIdx = new Date().getDay();
+                const mapNum = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday' };
+                const currentDay = mapNum[todayIdx];
 
-                if (!currentDayName) {
-                    alert("TODAY IS SUNDAY (QA AUDIT DAY). DUTY REPORTING IS MONDAY TO SATURDAY.");
-                    return;
-                }
-                // SECURE LOCK
-                if (weeklyPunch.records[currentDayName] !== null) {
-                    alert(`ATTENDANCE ALREADY LOCKED FOR ${currentDayName.toUpperCase()} AT ${weeklyPunch.records[currentDayName]}. CANNOT OVERWRITE.`);
-                    return;
-                }
+                if (!currentDay) { alert("TODAY IS SUNDAY (QA AUDIT DAY). DUTY REPORTING IS MONDAY TO SATURDAY."); return; }
+                if (weeklyPunch.records[currentDay] !== null) { alert(`ATTENDANCE ALREADY LOCKED FOR ${currentDay.toUpperCase()} AT ${weeklyPunch.records[currentDay]}. CANNOT OVERWRITE.`); return; }
 
                 const now = new Date();
-                let hours = now.getHours();
-                let minutes = now.getMinutes();
-                const ampm = hours >= 12 ? 'PM' : 'AM';
-                hours = hours % 12 || 12; 
-                minutes = minutes < 10 ? '0' + minutes : minutes;
+                let h = now.getHours(), m = now.getMinutes();
+                const ampm = h >= 12 ? 'PM' : 'AM';
+                h = h % 12 || 12; 
+                m = m < 10 ? '0' + m : m;
                 
-                weeklyPunch.records[currentDayName] = `${hours}:${minutes} ${ampm}`;
+                weeklyPunch.records[currentDay] = `${h}:${m} ${ampm}`;
                 localStorage.setItem(STORAGE_WEEKLY, JSON.stringify(weeklyPunch));
-                playBeep();
+                playBeep('success');
                 renderWeeklyGrid();
             });
 
-            // --- 2. DAILY YIELD METRICS (AUTO-RESET) ---
+            // --- DAILY YIELD LOGIC (AUTO-RESETS AT MIDNIGHT) ---
             function loadDailyData() {
                 const today = new Date().toLocaleDateString();
                 let stored = JSON.parse(localStorage.getItem(STORAGE_DAILY));
                 if (!stored || stored.date !== today) {
-                    const newData = { date: today, hours: 0, mcqs: 0 };
-                    localStorage.setItem(STORAGE_DAILY, JSON.stringify(newData));
-                    return newData;
+                    const fresh = { date: today, hours: 0, mcqs: 0 };
+                    localStorage.setItem(STORAGE_DAILY, JSON.stringify(fresh));
+                    return fresh;
                 }
                 return stored;
             }
@@ -465,17 +790,33 @@
 
             function updateDailyUI() {
                 const hrs = parseFloat(dailyData.hours).toFixed(1);
-                document.getElementById('display-hours').textContent = `${hrs} / 10.0`;
-                let hrsPercent = Math.min((dailyData.hours / 10) * 100, 100);
-                const barHours = document.getElementById('bar-hours');
-                barHours.style.width = `${hrsPercent}%`;
-                barHours.className = hrsPercent >= 100 ? 'bg-brand-green h-full transition-all duration-1000 shadow-[0_0_10px_rgba(16,185,129,0.8)]' : 'bg-brand-blue h-full transition-all duration-1000 shadow-[0_0_10px_rgba(14,165,233,0.8)]';
+                const hrsDisp = document.getElementById('display-hours');
+                if(hrsDisp) hrsDisp.textContent = `${hrs} / 10.0`;
+                
+                let hp = Math.min((dailyData.hours / 10) * 100, 100);
+                const barH = document.getElementById('bar-hours');
+                if(barH) {
+                    barH.style.width = `${hp}%`;
+                    if(hp >= 100) { 
+                        barH.classList.remove('from-blue-600', 'to-brand-blue'); 
+                        barH.classList.add('from-emerald-600', 'to-brand-green'); 
+                        barH.style.boxShadow = '0 0 20px rgba(16,185,129,0.9)'; 
+                    }
+                }
 
-                document.getElementById('display-mcqs').textContent = `${dailyData.mcqs} / 200`;
-                let mcqPercent = Math.min((dailyData.mcqs / 200) * 100, 100);
-                const barMcqs = document.getElementById('bar-mcqs');
-                barMcqs.style.width = `${mcqPercent}%`;
-                barMcqs.className = mcqPercent >= 100 ? 'bg-brand-green h-full transition-all duration-1000 shadow-[0_0_10px_rgba(16,185,129,0.8)]' : 'bg-brand-gold h-full transition-all duration-1000 shadow-[0_0_10px_rgba(251,191,36,0.8)]';
+                const mcqDisp = document.getElementById('display-mcqs');
+                if(mcqDisp) mcqDisp.textContent = `${dailyData.mcqs} / 200`;
+                
+                let mp = Math.min((dailyData.mcqs / 200) * 100, 100);
+                const barM = document.getElementById('bar-mcqs');
+                if(barM) {
+                    barM.style.width = `${mp}%`;
+                    if(mp >= 100) { 
+                        barM.classList.remove('from-yellow-600', 'to-brand-gold'); 
+                        barM.classList.add('from-emerald-600', 'to-brand-green'); 
+                        barM.style.boxShadow = '0 0 20px rgba(16,185,129,0.9)'; 
+                    }
+                }
             }
 
             document.getElementById('btn-log-session').addEventListener('click', () => {
@@ -486,7 +827,7 @@
                 document.getElementById('log-hrs').value = '0';
                 document.getElementById('log-mins').value = '0';
                 saveDailyData();
-                playBeep();
+                playBeep('success');
             });
 
             document.getElementById('btn-add-mcqs').addEventListener('click', () => {
@@ -496,41 +837,42 @@
                     dailyData.mcqs += val;
                     input.value = '';
                     saveDailyData();
-                    playBeep();
+                    playBeep('success');
                 }
             });
-
-            // --- 3. OFFICIAL MOCK AUDIT LOG ---
+                    // --- 4. OFFICIAL MOCK AUDIT LOG (SECURE VAULT) ---
             const tBody = document.getElementById('audit-table-body');
             const emptyState = document.getElementById('empty-state');
 
             function getStatusData(score) {
+                if (score >= 690) return { text: 'VMMC SECURED', class: 'text-brand-green border-brand-green/50 bg-brand-green/20 shadow-[0_0_10px_rgba(16,185,129,0.3)]' };
                 if (score >= 650) return { text: 'VMMC CLEARED', class: 'text-brand-green border-brand-green/30 bg-brand-green/10' };
                 if (score >= 550) return { text: 'ON TRACK', class: 'text-brand-gold border-brand-gold/30 bg-brand-gold/10' };
                 return { text: 'NEEDS REVIEW', class: 'text-brand-red border-brand-red/30 bg-brand-red/10' };
             }
 
             function renderTable() {
+                if(!tBody) return;
                 tBody.innerHTML = '';
                 if (mockHistory.length === 0) {
-                    emptyState.classList.remove('hidden');
+                    if(emptyState) emptyState.classList.remove('hidden');
                 } else {
-                    emptyState.classList.add('hidden');
+                    if(emptyState) emptyState.classList.add('hidden');
                     [...mockHistory].reverse().forEach((entry) => {
                         const status = getStatusData(entry.score);
                         const tr = document.createElement('tr');
-                        tr.className = 'hover:bg-[#0d1326] transition-colors';
+                        tr.className = 'hover:bg-[#152038] transition-colors group/row';
                         tr.innerHTML = `
-                            <td class="px-5 py-4 text-slate-400 font-bold tracking-wide">${entry.date}</td>
-                            <td class="px-5 py-4 text-white font-black uppercase tracking-widest">${entry.module}</td>
-                            <td class="px-5 py-4 text-brand-blue font-black text-sm">${entry.score}</td>
+                            <td class="px-5 py-4 text-slate-400 font-bold tracking-widest text-[11px] group-hover/row:text-slate-300 transition-colors">${entry.date}</td>
+                            <td class="px-5 py-4 text-white font-black uppercase tracking-[0.1em] drop-shadow-md">${entry.module}</td>
+                            <td class="px-5 py-4 text-brand-blue font-black text-sm drop-shadow-[0_0_8px_rgba(14,165,233,0.5)]">${entry.score}</td>
                             <td class="px-5 py-4">
-                                <span class="px-3 py-1.5 rounded-md text-[10px] tracking-widest border font-bold ${status.class}">
+                                <span class="px-3 py-1.5 rounded text-[10px] tracking-[0.15em] border font-black ${status.class}">
                                     ${status.text}
                                 </span>
                             </td>
                             <td class="px-5 py-4 text-center">
-                                <button onclick="deleteMock('${entry.id}')" class="text-slate-500 hover:text-brand-red transition-colors font-bold text-lg leading-none" title="Purge Record">&times;</button>
+                                <button onclick="deleteMock('${entry.id}')" class="text-slate-600 hover:text-brand-red hover:drop-shadow-[0_0_5px_rgba(239,68,68,0.8)] transition-all font-black text-xl leading-none" title="Purge Record">&times;</button>
                             </td>
                         `;
                         tBody.appendChild(tr);
@@ -543,45 +885,57 @@
                 localStorage.setItem(STORAGE_MOCKS, JSON.stringify(mockHistory));
                 renderTable();
                 updateChart();
+                playBeep('error'); // Deep sound for deletion
             };
 
-            document.getElementById('btn-add-audit').addEventListener('click', () => {
-                const modInput = document.getElementById('audit-module');
-                const scoreInput = document.getElementById('audit-score');
-                const mod = modInput.value.trim().toUpperCase();
-                const score = parseInt(scoreInput.value);
-                
-                if (!mod || isNaN(score) || score < 0 || score > 720) {
-                    alert("INVALID INPUT: Require valid Module ID and score (0-720).");
-                    return;
-                }
+            const btnAddAudit = document.getElementById('btn-add-audit');
+            if(btnAddAudit) {
+                btnAddAudit.addEventListener('click', () => {
+                    const modInput = document.getElementById('audit-module');
+                    const scoreInput = document.getElementById('audit-score');
+                    const mod = modInput.value.trim().toUpperCase();
+                    const score = parseInt(scoreInput.value);
+                    
+                    if (!mod || isNaN(score) || score < 0 || score > 720) {
+                        alert("ERROR: INVALID DATA. ENTER MODULE ID AND SCORE (0-720).");
+                        playBeep('error');
+                        return;
+                    }
 
-                mockHistory.push({
-                    id: Date.now().toString(),
-                    date: new Date().toLocaleDateString('en-GB'),
-                    module: mod,
-                    score: score
+                    mockHistory.push({
+                        id: Date.now().toString(),
+                        date: new Date().toLocaleDateString('en-GB'),
+                        module: mod,
+                        score: score
+                    });
+
+                    modInput.value = '';
+                    scoreInput.value = '';
+                    localStorage.setItem(STORAGE_MOCKS, JSON.stringify(mockHistory));
+                    renderTable();
+                    updateChart();
+                    playBeep('success');
                 });
+            }
 
-                modInput.value = '';
-                scoreInput.value = '';
-                localStorage.setItem(STORAGE_MOCKS, JSON.stringify(mockHistory));
-                renderTable();
-                updateChart();
-                playBeep();
-            });
-
-            // --- 4. ANALYTICS CHART (Target 690+) ---
+            // --- 5. ANALYTICS CHART (HUD INTERFACE) ---
             function initChart() {
-                const ctx = document.getElementById('qa-chart').getContext('2d');
+                const canvas = document.getElementById('qa-chart');
+                if(!canvas) return;
+                const ctx = canvas.getContext('2d');
                 Chart.defaults.color = '#64748b';
                 Chart.defaults.font.family = "'JetBrains Mono', monospace";
 
                 if (chartInstance) chartInstance.destroy();
 
+                // Create Gradient for Line
+                const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+                gradient.addColorStop(0, 'rgba(14, 165, 233, 0.5)');   
+                gradient.addColorStop(1, 'rgba(14, 165, 233, 0.0)');
+
                 chartInstance = new Chart(ctx, {
                     type: 'line',
-                    data: getChartData(),
+                    data: getChartData(gradient),
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
@@ -591,79 +945,86 @@
                                 backgroundColor: 'rgba(5, 9, 20, 0.95)',
                                 titleColor: '#fbbf24',
                                 bodyColor: '#f8fafc',
-                                borderColor: 'rgba(251, 191, 36, 0.3)',
+                                borderColor: 'rgba(251, 191, 36, 0.5)',
                                 borderWidth: 1,
-                                padding: 12,
+                                padding: 14,
                                 displayColors: false,
-                                titleFont: { family: "'JetBrains Mono', monospace", size: 11 },
-                                bodyFont: { family: "'JetBrains Mono', monospace", size: 13, weight: 'bold' }
+                                titleFont: { family: "'JetBrains Mono', monospace", size: 12, weight: '900' },
+                                bodyFont: { family: "'JetBrains Mono', monospace", size: 14, weight: 'bold' },
+                                callbacks: {
+                                    label: function(context) { return 'SCORE: ' + context.parsed.y; }
+                                }
                             }
                         },
                         scales: {
                             y: { 
                                 min: 0, max: 720, 
-                                grid: { color: 'rgba(255, 255, 255, 0.03)', drawBorder: false }, 
-                                ticks: { stepSize: 100, font: { size: 10 } } 
+                                grid: { color: 'rgba(30, 41, 59, 0.4)', drawBorder: false }, 
+                                ticks: { stepSize: 100, font: { size: 10, weight: 'bold' } } 
                             },
                             x: { 
                                 grid: { display: false }, 
-                                ticks: { font: { size: 10 } } 
+                                ticks: { font: { size: 10, weight: 'bold' }, color: '#94a3b8' } 
                             }
                         },
                         elements: {
-                            line: { tension: 0.3, borderWidth: 3 },
-                            point: { radius: 4, hoverRadius: 7, backgroundColor: '#fbbf24', borderWidth: 2, borderColor: '#050914' }
+                            line: { tension: 0.4, borderWidth: 3 },
+                            point: { radius: 5, hoverRadius: 8, backgroundColor: '#fbbf24', borderWidth: 2, borderColor: '#050914' }
                         }
                     }
                 });
             }
 
-            function getChartData() {
+            function getChartData(gradient) {
                 return {
                     labels: mockHistory.length > 0 ? mockHistory.map(m => m.module) : ['NO DATA'],
                     datasets: [{
                         label: 'Official Score',
                         data: mockHistory.length > 0 ? mockHistory.map(m => m.score) : [0],
                         borderColor: '#0ea5e9',
-                        backgroundColor: 'rgba(14, 165, 233, 0.1)',
-                        fill: true
+                        backgroundColor: gradient || 'rgba(14, 165, 233, 0.1)',
+                        fill: true,
+                        pointHoverBackgroundColor: '#10b981',
+                        pointHoverBorderColor: '#fff'
                     }]
                 };
             }
 
             function updateChart() {
                 if (chartInstance) {
-                    chartInstance.data = getChartData();
+                    const canvas = document.getElementById('qa-chart');
+                    const ctx = canvas.getContext('2d');
+                    const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+                    gradient.addColorStop(0, 'rgba(14, 165, 233, 0.5)');   
+                    gradient.addColorStop(1, 'rgba(14, 165, 233, 0.0)');
+                    
+                    chartInstance.data = getChartData(gradient);
                     chartInstance.update();
                 }
             }
 
-            // --- 5. CSV EXPORT ---
-            document.getElementById('btn-export').addEventListener('click', () => {
-                if (mockHistory.length === 0) { 
-                    alert("NO RECORDS LOGGED IN SECURE VAULT TO EXPORT."); 
-                    return; 
-                }
-                const rows = mockHistory.map(m => {
-                    const status = m.score >= 650 ? "VMMC CLEARED" : (m.score >= 550 ? "ON TRACK" : "NEEDS REVIEW");
-                    return [m.date, `"${m.module}"`, m.score, `"${status}"`].join(',');
+            // --- 6. SECURE CSV EXPORT ---
+            const btnExport = document.getElementById('btn-export');
+            if(btnExport) {
+                btnExport.addEventListener('click', () => {
+                    if (mockHistory.length === 0) { 
+                        alert("NO RECORDS LOGGED IN SECURE VAULT TO EXPORT."); 
+                        return; 
+                    }
+                    const rows = mockHistory.map(m => {
+                        const status = m.score >= 690 ? "VMMC SECURED" : (m.score >= 650 ? "VMMC CLEARED" : (m.score >= 550 ? "ON TRACK" : "NEEDS REVIEW"));
+                        return [m.date, `"${m.module}"`, m.score, `"${status}"`].join(',');
+                    });
+                    const csvContent = ["Date Executed,Module ID,Score,Status"].concat(rows).join('\n');
+                    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                    const link = document.createElement("a");
+                    link.href = URL.createObjectURL(blob);
+                    link.download = `NPSC_AUDIT_LOG_V8_${new Date().toISOString().split('T')[0]}.csv`;
+                    link.click();
+                    playBeep('success');
                 });
-                const csvContent = ["Date Executed,Module ID,Score,Status"].concat(rows).join('\n');
-                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-                const link = document.createElement("a");
-                link.href = URL.createObjectURL(blob);
-                link.download = `NPSC_AUDIT_LOG_${new Date().toISOString().split('T')[0]}.csv`;
-                link.click();
-            });
-
-            // INITIALIZE TITAN SYSTEM
-            renderWeeklyGrid();
-            updateDailyUI();
-            renderTable();
-            initChart();
+            }
         });
     </script>
 </body>
 </html>
-
-    
