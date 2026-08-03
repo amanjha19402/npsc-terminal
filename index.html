@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEET Prep & Select Co. | Enterprise Terminal</title>
+    <title>NEET Prep & Select Co. | Ultimate Enterprise Command Center v5.0</title>
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -52,15 +52,15 @@
         }
 
         .glass-panel {
-            background: rgba(19, 28, 45, 0.75);
+            background: rgba(19, 28, 45, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
         }
 
         .glass-input {
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 0, 0, 0.5);
             border: 1px solid rgba(255, 255, 255, 0.1);
             color: white;
             transition: all 0.3s ease;
@@ -69,16 +69,14 @@
         .glass-input:focus {
             outline: none;
             border-color: #fbbf24;
-            box-shadow: 0 0 12px rgba(251, 191, 36, 0.2);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
         }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #070b12; }
         ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
 
-        /* Scanner Animation */
         .scan-line {
             position: absolute;
             width: 100%;
@@ -113,9 +111,9 @@
         <div class="glass-panel p-8 rounded-xl w-full max-w-md relative overflow-hidden border-t-2 border-t-brand-gold">
             
             <div class="text-center mb-8">
-                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fbbf24'><path d='M12 2L2 22h20L12 2zm0 4.5l7.5 13.5h-15L12 6.5z'/></svg>" class="w-12 h-12 mx-auto mb-3 opacity-90">
-                <h1 class="text-2xl font-bold text-white tracking-widest uppercase">NEET PREP & SELECT CO.</h1>
-                <p class="text-[10px] text-brand-gold mt-1 uppercase tracking-widest font-mono">Global Headquarters | R&D Division</p>
+                <div class="w-12 h-12 bg-brand-gold mx-auto mb-3 rounded flex items-center justify-center font-bold text-black text-2xl shadow-[0_0_15px_rgba(251,191,36,0.4)]">N</div>
+                <h1 class="text-xl font-bold text-white tracking-widest uppercase">NEET PREP & SELECT CO.</h1>
+                <p class="text-[10px] text-brand-gold mt-1 uppercase tracking-widest font-mono">Master Terminal v5.0 | Secure Access</p>
                 <p class="text-[9px] text-slate-500 mt-1 uppercase tracking-widest font-mono">100 Wall Street, Suite 4500 New York, NY 10005 USA</p>
             </div>
 
@@ -124,18 +122,16 @@
                 <video id="scanner-video" class="w-full h-full object-cover hidden"></video>
                 <div id="scanner-placeholder" class="text-brand-blue font-mono text-xs flex flex-col items-center text-center px-4">
                     <svg class="w-8 h-8 mb-2 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path></svg>
-                    Initializing Biometric/ID Scanner...
+                    Initializing Biometric Scanner...
                 </div>
                 <div class="scan-line hidden" id="scan-animation"></div>
             </div>
 
             <!-- Manual Override -->
             <div class="space-y-4">
-                <div class="relative">
-                    <input type="text" id="auth-input" placeholder="Enter ID: NPSC-2027-001" class="glass-input w-full px-4 py-3 rounded-lg text-sm font-mono tracking-wider text-center" autocomplete="off" uppercase>
-                </div>
-                <button id="login-btn" class="w-full bg-brand-gold hover:bg-yellow-400 text-black font-bold py-3 rounded-lg transition-all shadow-[0_0_15px_rgba(251,191,36,0.2)] hover:shadow-[0_0_25px_rgba(251,191,36,0.4)] tracking-widest">
-                    AUTHORIZE ACCESS
+                <input type="text" id="auth-input" placeholder="Enter ID: NPSC-2027-001" class="glass-input w-full px-4 py-3 rounded-lg text-sm font-mono tracking-wider text-center uppercase" autocomplete="off">
+                <button id="login-btn" class="w-full bg-brand-gold hover:bg-yellow-400 text-black font-bold py-3 rounded-lg transition-all shadow-[0_0_15px_rgba(251,191,36,0.3)] tracking-widest uppercase text-xs">
+                    AUTHORIZE MASTER ACCESS
                 </button>
                 <p id="login-error" class="text-brand-red text-xs text-center hidden font-mono">⚠️ ACCESS DENIED. INVALID CREDENTIALS.</p>
             </div>
@@ -153,18 +149,18 @@
                 <div class="w-8 h-8 bg-brand-gold rounded flex items-center justify-center font-bold text-black text-xl">N</div>
                 <div>
                     <h1 class="text-sm font-bold text-white tracking-widest">NEET PREP & SELECT CO.</h1>
-                    <p class="text-[10px] text-slate-400 font-mono tracking-widest">100 WALL STREET, SUITE 4500 NEW YORK, NY 10005 USA</p>
+                    <p class="text-[10px] text-slate-400 font-mono tracking-widest">TARGET: VMMC NEW DELHI | RANK < 100</p>
                 </div>
             </div>
             <div class="flex items-center gap-6">
                 <div class="text-right hidden md:block">
-                    <p class="text-[10px] text-brand-gold uppercase tracking-widest font-mono">Monthly Base Salary</p>
-                    <p class="text-sm text-white font-bold">$10,000 USD (Prorated)</p>
+                    <p class="text-[10px] text-brand-gold uppercase tracking-widest font-mono">Active Target</p>
+                    <p class="text-sm text-white font-bold">690+ Marks</p>
                 </div>
                 <div class="h-8 w-px bg-white/10 hidden md:block"></div>
                 <div class="text-right hidden md:block">
-                    <p class="text-[10px] text-brand-blue uppercase tracking-widest font-mono">Promotion Bonus</p>
-                    <p class="text-sm text-white font-bold">MBBS Seat (VMMC, ND)</p>
+                    <p class="text-[10px] text-brand-blue uppercase tracking-widest font-mono">System Status</p>
+                    <p class="text-sm text-brand-green font-mono font-bold">SECURE & LOCKED</p>
                 </div>
             </div>
         </header>
@@ -175,66 +171,46 @@
             <aside class="w-full md:w-80 glass-panel rounded-xl flex flex-col h-full overflow-y-auto shrink-0 border-t-2 border-t-brand-blue">
                 <!-- Profile Info -->
                 <div class="p-6 border-b border-white/5 relative overflow-hidden">
-                    <div class="absolute top-0 right-0 p-4 opacity-10">
-                        <svg class="w-24 h-24 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-                    </div>
                     <div class="relative z-10 flex items-start gap-4">
-                        <div class="relative mt-1">
-                            <div class="w-14 h-14 rounded bg-slate-800 border border-brand-gold overflow-hidden flex items-center justify-center text-xl font-bold font-mono text-brand-gold shadow-[0_0_10px_rgba(251,191,36,0.2)]">
-                                AJ
-                            </div>
-                            <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-brand-green rounded-full pulse-dot"></div>
+                        <div class="w-14 h-14 rounded bg-slate-800 border border-brand-gold overflow-hidden flex items-center justify-center text-xl font-bold font-mono text-brand-gold shadow-[0_0_10px_rgba(251,191,36,0.2)]">
+                            AJ
                         </div>
                         <div>
-                            <h2 class="font-bold text-white text-lg leading-tight uppercase tracking-wide">Aman Jha</h2>
+                            <h2 class="font-bold text-white text-base leading-tight uppercase tracking-wide">Aman Jha</h2>
                             <p class="text-[11px] text-brand-gold font-mono mt-1">ID: NPSC-2027-001</p>
                             <p class="text-[11px] text-brand-blue font-mono mt-0.5 uppercase">Junior Research Associate</p>
-                            <p class="text-[10px] text-slate-400 font-mono mt-0.5">Dept: NEET Study & Performance</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- WEEKLY PUNCH-IN MATRIX (MON - SAT) -->
+                <!-- SECURE LOCKED WEEKLY PUNCH-IN MATRIX -->
                 <div class="px-5 py-4 border-b border-white/5 bg-black/20">
                     <div class="flex justify-between items-center mb-3">
-                        <span class="text-[10px] text-brand-gold font-mono uppercase tracking-widest">Weekly Attendance (Mon-Sat)</span>
+                        <span class="text-[10px] text-brand-gold font-mono uppercase tracking-widest">Attendance (Mon-Sat)</span>
                         <span id="current-day-badge" class="text-[9px] bg-brand-blue/20 text-brand-blue border border-brand-blue/30 px-2 py-0.5 rounded font-mono">--</span>
                     </div>
-
-                    <!-- Days Grid -->
-                    <div id="weekly-grid" class="space-y-1.5 mb-3 font-mono text-xs">
-                        <!-- Populated by JS -->
-                    </div>
-
-                    <button id="btn-punch-in" class="w-full bg-brand-green/20 hover:bg-brand-green/30 text-brand-green border border-brand-green/40 py-2.5 rounded text-xs font-mono transition-all shadow-[0_0_10px_rgba(16,185,129,0.1)] tracking-widest uppercase font-bold">
+                    <div id="weekly-grid" class="space-y-1.5 mb-3 font-mono text-xs"></div>
+                    <button id="btn-punch-in" class="w-full bg-brand-green/20 hover:bg-brand-green/30 text-brand-green border border-brand-green/40 py-2.5 rounded text-xs font-mono transition-all tracking-widest uppercase font-bold shadow-[0_0_10px_rgba(16,185,129,0.1)]">
                         REPORT FOR TODAY'S DUTY
                     </button>
+                    <p class="text-[9px] text-slate-500 font-mono text-center mt-2">🔒 Once punched, time locks permanently.</p>
                 </div>
 
-                <!-- Daily Directives -->
+                <!-- Directives -->
                 <div class="p-6 flex-grow">
                     <h3 class="text-[10px] text-slate-500 uppercase tracking-widest font-mono mb-4 border-b border-white/5 pb-2">Non-Negotiable Directives</h3>
-                    <ul class="space-y-3">
-                        <li class="flex items-start gap-3 text-sm bg-black/40 p-3 rounded border border-white/5 shadow-inner">
-                            <svg class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div>
-                                <span class="text-slate-300 block font-medium">200 High-Yield MCQs</span>
-                                <span class="text-[10px] text-slate-500 font-mono">100% completion required</span>
-                            </div>
+                    <ul class="space-y-3 font-mono text-xs">
+                        <li class="bg-black/40 p-3 rounded border border-white/5 flex justify-between items-center">
+                            <span class="text-slate-300">Daily MCQs</span>
+                            <span class="text-brand-gold font-bold">200 Qs</span>
                         </li>
-                        <li class="flex items-start gap-3 text-sm bg-black/40 p-3 rounded border border-white/5 shadow-inner">
-                            <svg class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div>
-                                <span class="text-slate-300 block font-medium">10 Net Hours Focus</span>
-                                <span class="text-[10px] text-slate-500 font-mono">Strict 9:00 AM Reporting</span>
-                            </div>
+                        <li class="bg-black/40 p-3 rounded border border-white/5 flex justify-between items-center">
+                            <span class="text-slate-300">Net Focus Hours</span>
+                            <span class="text-brand-blue font-bold">10.0 Hrs</span>
                         </li>
-                        <li class="flex items-start gap-3 text-sm bg-black/40 p-3 rounded border border-white/5 shadow-inner">
-                            <svg class="w-4 h-4 text-brand-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
-                            <div>
-                                <span class="text-slate-300 block font-medium">Physical Protocol</span>
-                                <span class="text-[10px] text-slate-500 font-mono">1 Hr Walk + 1 Hr Exercise</span>
-                            </div>
+                        <li class="bg-black/40 p-3 rounded border border-white/5 flex justify-between items-center">
+                            <span class="text-slate-300">NCERT Revision</span>
+                            <span class="text-brand-green font-bold">Mandatory</span>
                         </li>
                     </ul>
                 </div>
@@ -242,8 +218,7 @@
                 <!-- Actions -->
                 <div class="p-6 border-t border-white/5 space-y-3 bg-black/20">
                     <button id="btn-export" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono py-3 rounded border border-white/10 transition-colors flex justify-center items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                        DOWNLOAD CSV LOGS
+                        📥 DOWNLOAD CSV LOGS
                     </button>
                     <button id="btn-logout" class="w-full bg-red-900/20 hover:bg-red-900/40 text-red-400 text-xs font-mono py-3 rounded border border-red-500/20 transition-colors">
                         TERMINATE SESSION
@@ -254,101 +229,156 @@
             <!-- MAIN CONTENT AREA -->
             <main class="flex-grow grid grid-cols-1 xl:grid-cols-2 gap-6 overflow-y-auto pr-2 pb-6">
                 
-                <!-- WIDGET 1: Session Logger -->
+                <!-- WIDGET 1: Live Focus Stopwatch & Logger -->
                 <div class="glass-panel rounded-xl p-6 flex flex-col justify-between border-t-2 border-t-brand-blue">
                     <div>
-                        <div class="flex justify-between items-start mb-6">
+                        <div class="flex justify-between items-start mb-4">
                             <div>
-                                <h3 class="text-lg font-bold text-white uppercase tracking-wider">Session Logger</h3>
-                                <p class="text-[10px] text-slate-400 font-mono">Add focus blocks manually</p>
+                                <h3 class="text-lg font-bold text-white uppercase tracking-wider">Focus Command Center</h3>
+                                <p class="text-[10px] text-slate-400 font-mono">Live Stopwatch / Manual Commit</p>
                             </div>
-                            <span class="px-2 py-1 bg-brand-blue/10 text-brand-blue border border-brand-blue/20 rounded text-[10px] font-mono">ACTIVE DUTY</span>
+                            <span id="stopwatch-display" class="px-3 py-1 bg-brand-blue/10 text-brand-blue border border-brand-blue/30 rounded font-mono font-bold text-sm">00:00:00</span>
                         </div>
-                        <div class="grid grid-cols-2 gap-4 mb-4">
+                        
+                        <div class="flex gap-2 mb-6">
+                            <button id="btn-timer-toggle" class="flex-grow bg-brand-blue hover:bg-sky-400 text-black font-bold py-2.5 rounded text-xs font-mono tracking-widest uppercase transition-all">
+                                ▶ START FOCUS TIMER
+                            </button>
+                            <button id="btn-timer-reset" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2.5 rounded text-xs font-mono">
+                                RESET
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-4 border-t border-white/5 pt-4">
                             <div>
-                                <label class="block text-[10px] text-brand-gold uppercase tracking-widest font-mono mb-2 text-center">Hours</label>
-                                <input type="number" id="log-hrs" min="0" max="24" value="0" class="glass-input w-full px-4 py-3 rounded text-xl text-center font-mono text-white">
+                                <label class="block text-[10px] text-brand-gold uppercase tracking-widest font-mono mb-1 text-center">Manual Hours</label>
+                                <input type="number" id="log-hrs" min="0" max="24" value="0" class="glass-input w-full px-4 py-2.5 rounded text-lg text-center font-mono text-white">
                             </div>
                             <div>
-                                <label class="block text-[10px] text-brand-gold uppercase tracking-widest font-mono mb-2 text-center">Minutes</label>
-                                <input type="number" id="log-mins" min="0" max="59" value="0" step="5" class="glass-input w-full px-4 py-3 rounded text-xl text-center font-mono text-white">
+                                <label class="block text-[10px] text-brand-gold uppercase tracking-widest font-mono mb-1 text-center">Minutes</label>
+                                <input type="number" id="log-mins" min="0" max="59" value="0" step="5" class="glass-input w-full px-4 py-2.5 rounded text-lg text-center font-mono text-white">
                             </div>
                         </div>
                     </div>
-                    <button id="btn-log-session" class="w-full bg-brand-blue/10 hover:bg-brand-blue/20 text-brand-blue border border-brand-blue/30 py-3 rounded font-mono text-sm transition-colors mt-4 tracking-widest">
+                    <button id="btn-log-session" class="w-full bg-brand-blue/10 hover:bg-brand-blue/20 text-brand-blue border border-brand-blue/30 py-3 rounded font-mono text-xs transition-colors tracking-widest uppercase font-bold">
                         COMMIT SESSION TIME
                     </button>
                 </div>
 
                 <!-- WIDGET 2: Daily Yield Progress -->
-                <div class="glass-panel rounded-xl p-6 border-t-2 border-t-brand-gold">
-                    <h3 class="text-lg font-bold text-white uppercase tracking-wider mb-1">Daily Yield Metrics</h3>
-                    <p class="text-[10px] text-slate-400 font-mono mb-6">Auto-resets at 00:00</p>
-                    
-                    <!-- Hours Target -->
-                    <div class="mb-6 bg-black/30 p-4 rounded border border-white/5">
-                        <div class="flex justify-between text-sm mb-3">
-                            <span class="text-slate-300 font-mono text-xs uppercase">Net Hours (Target: 10)</span>
-                            <span id="display-hours" class="text-brand-blue font-mono font-bold">0.0 / 10.0</span>
+                <div class="glass-panel rounded-xl p-6 border-t-2 border-t-brand-gold flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white uppercase tracking-wider mb-1">Daily Yield Metrics</h3>
+                        <p class="text-[10px] text-slate-400 font-mono mb-5">Auto-resets daily at 00:00</p>
+                        
+                        <!-- Hours Target -->
+                        <div class="mb-5 bg-black/30 p-3.5 rounded border border-white/5">
+                            <div class="flex justify-between text-xs mb-2 font-mono">
+                                <span class="text-slate-300 uppercase">Net Hours (Target: 10)</span>
+                                <span id="display-hours" class="text-brand-blue font-bold">0.0 / 10.0</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                                <div id="bar-hours" class="bg-brand-blue h-1.5 transition-all duration-1000 w-0"></div>
+                            </div>
                         </div>
-                        <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
-                            <div id="bar-hours" class="bg-brand-blue h-1.5 transition-all duration-1000 w-0 shadow-[0_0_10px_rgba(14,165,233,0.8)]"></div>
+
+                        <!-- MCQs Target -->
+                        <div class="bg-black/30 p-3.5 rounded border border-white/5">
+                            <div class="flex justify-between text-xs mb-2 font-mono">
+                                <span class="text-slate-300 uppercase">MCQs (Target: 200)</span>
+                                <span id="display-mcqs" class="text-brand-gold font-bold">0 / 200</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden mb-3">
+                                <div id="bar-mcqs" class="bg-brand-gold h-1.5 transition-all duration-1000 w-0"></div>
+                            </div>
                         </div>
                     </div>
+                    
+                    <div class="flex gap-2 mt-4">
+                        <input type="number" id="add-mcqs-input" placeholder="Qty" min="1" class="glass-input w-24 px-2 py-2.5 rounded text-sm text-center font-mono">
+                        <button id="btn-add-mcqs" class="flex-grow bg-brand-gold/10 hover:bg-brand-gold/20 text-brand-gold border border-brand-gold/30 py-2.5 rounded text-xs font-mono transition-colors tracking-widest uppercase font-bold">
+                            QUICK ADD MCQs
+                        </button>
+                    </div>
+                </div>
 
-                    <!-- MCQs Target -->
-                    <div class="bg-black/30 p-4 rounded border border-white/5">
-                        <div class="flex justify-between text-sm mb-3">
-                            <span class="text-slate-300 font-mono text-xs uppercase">MCQs (Target: 200)</span>
-                            <span id="display-mcqs" class="text-brand-gold font-mono font-bold">0 / 200</span>
+                <!-- WIDGET 3: NCERT Blueprint Matrix (Syllabus Tracker) -->
+                <div class="glass-panel rounded-xl p-6 border-t-2 border-t-brand-green xl:col-span-2">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-white uppercase tracking-wider">NCERT Blueprint Matrix</h3>
+                            <p class="text-[10px] text-slate-400 font-mono">High-Yield Subject Completion Tracker</p>
                         </div>
-                        <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden mb-4">
-                            <div id="bar-mcqs" class="bg-brand-gold h-1.5 transition-all duration-1000 w-0 shadow-[0_0_10px_rgba(251,191,36,0.8)]"></div>
+                        <span id="syllabus-progress-text" class="text-xs font-mono text-brand-green font-bold">0% COMPLETED</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+                        <!-- Physics -->
+                        <div class="bg-black/40 p-4 rounded border border-white/5 flex flex-col justify-between">
+                            <div>
+                                <h4 class="text-brand-gold font-bold mb-3 border-b border-white/5 pb-2 uppercase">Physics Core Modules</h4>
+                                <div id="list-physics" class="space-y-2 mb-4"></div>
+                            </div>
+                            <div class="flex gap-2">
+                                <input type="text" id="input-physics" placeholder="Add Chapter..." class="glass-input px-2 py-1.5 rounded text-xs flex-grow">
+                                <button onclick="addChapter('physics')" class="bg-brand-gold/20 text-brand-gold px-3 py-1.5 rounded text-xs font-bold">+</button>
+                            </div>
                         </div>
-                        
-                        <div class="flex gap-2">
-                            <input type="number" id="add-mcqs-input" placeholder="Qty" min="1" class="glass-input w-20 px-2 py-2 rounded text-sm text-center font-mono">
-                            <button id="btn-add-mcqs" class="flex-grow bg-brand-gold/10 hover:bg-brand-gold/20 text-brand-gold border border-brand-gold/30 py-2 rounded text-xs font-mono transition-colors tracking-widest">
-                                QUICK ADD MCQs
-                            </button>
+                        <!-- Chemistry -->
+                        <div class="bg-black/40 p-4 rounded border border-white/5 flex flex-col justify-between">
+                            <div>
+                                <h4 class="text-brand-blue font-bold mb-3 border-b border-white/5 pb-2 uppercase">Chemistry Core Modules</h4>
+                                <div id="list-chemistry" class="space-y-2 mb-4"></div>
+                            </div>
+                            <div class="flex gap-2">
+                                <input type="text" id="input-chemistry" placeholder="Add Chapter..." class="glass-input px-2 py-1.5 rounded text-xs flex-grow">
+                                <button onclick="addChapter('chemistry')" class="bg-brand-blue/20 text-brand-blue px-3 py-1.5 rounded text-xs font-bold">+</button>
+                            </div>
+                        </div>
+                        <!-- Biology -->
+                        <div class="bg-black/40 p-4 rounded border border-white/5 flex flex-col justify-between">
+                            <div>
+                                <h4 class="text-brand-green font-bold mb-3 border-b border-white/5 pb-2 uppercase">Biology Core Modules</h4>
+                                <div id="list-biology" class="space-y-2 mb-4"></div>
+                            </div>
+                            <div class="flex gap-2">
+                                <input type="text" id="input-biology" placeholder="Add Chapter..." class="glass-input px-2 py-1.5 rounded text-xs flex-grow">
+                                <button onclick="addChapter('biology')" class="bg-brand-green/20 text-brand-green px-3 py-1.5 rounded text-xs font-bold">+</button>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- WIDGET 3: Analytics Chart -->
+                <!-- WIDGET 4: Analytics Chart -->
                 <div class="glass-panel rounded-xl p-6 xl:col-span-2 border-t-2 border-t-brand-blue">
-                    <div class="flex justify-between items-start mb-6">
-                        <div>
-                            <h3 class="text-lg font-bold text-white uppercase tracking-wider">Sunday QA Analytics</h3>
-                            <p class="text-[10px] text-slate-400 font-mono">Mock Test Performance Trajectory</p>
-                        </div>
+                    <div class="mb-4">
+                        <h3 class="text-lg font-bold text-white uppercase tracking-wider">Sunday QA Analytics Trajectory</h3>
+                        <p class="text-[10px] text-slate-400 font-mono">Mock test performance curve (Target: 720)</p>
                     </div>
                     <div class="w-full h-72 relative bg-black/20 rounded p-4 border border-white/5">
                         <canvas id="qa-chart"></canvas>
                     </div>
                 </div>
 
-                <!-- WIDGET 4: Audit Log Table -->
+                <!-- WIDGET 5: Audit Log Table -->
                 <div class="glass-panel rounded-xl p-6 xl:col-span-2 flex flex-col border-t-2 border-t-brand-gold">
-                    <div class="mb-6">
+                    <div class="mb-4">
                         <h3 class="text-lg font-bold text-white uppercase tracking-wider">Quality Assurance Audit Log</h3>
-                        <p class="text-[10px] text-slate-400 font-mono">Official execution records</p>
+                        <p class="text-[10px] text-slate-400 font-mono">Official mock execution records</p>
                     </div>
                     
-                    <!-- Input Form -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6 bg-black/30 p-4 rounded border border-white/5">
                         <input type="text" id="audit-module" placeholder="Module (e.g. CST-1)" class="glass-input px-4 py-2.5 rounded text-sm font-mono uppercase">
                         <input type="number" id="audit-score" placeholder="Score (0-720)" min="0" max="720" class="glass-input px-4 py-2.5 rounded text-sm font-mono">
-                        <button id="btn-add-audit" class="bg-brand-green/10 hover:bg-brand-green/20 text-brand-green border border-brand-green/30 py-2.5 rounded text-xs font-mono transition-colors tracking-widest">
+                        <button id="btn-add-audit" class="bg-brand-green/10 hover:bg-brand-green/20 text-brand-green border border-brand-green/30 py-2.5 rounded text-xs font-mono transition-colors tracking-widest uppercase font-bold">
                             LOG EXAM RESULT
                         </button>
                     </div>
 
-                    <!-- Table -->
                     <div class="flex-grow overflow-x-auto rounded border border-white/10 bg-black/20">
-                        <table class="w-full text-left border-collapse whitespace-nowrap">
+                        <table class="w-full text-left border-collapse whitespace-nowrap font-mono text-sm">
                             <thead>
-                                <tr class="bg-black/60 text-brand-gold text-[10px] uppercase tracking-widest font-mono">
+                                <tr class="bg-black/60 text-brand-gold text-[10px] uppercase tracking-widest">
                                     <th class="px-5 py-4 font-normal">Date Executed</th>
                                     <th class="px-5 py-4 font-normal">Module ID</th>
                                     <th class="px-5 py-4 font-normal">Score</th>
@@ -356,11 +386,9 @@
                                     <th class="px-5 py-4 font-normal text-center">Action</th>
                                 </tr>
                             </thead>
-                            <tbody id="audit-table-body" class="text-sm divide-y divide-white/5 font-mono">
-                                <!-- Rows generated by JS -->
-                            </tbody>
+                            <tbody id="audit-table-body" class="divide-y divide-white/5"></tbody>
                         </table>
-                        <div id="empty-state" class="p-12 text-center text-slate-600 text-xs font-mono uppercase tracking-widest hidden">
+                        <div id="empty-state" class="p-10 text-center text-slate-600 text-xs font-mono uppercase tracking-widest hidden">
                             NO EXECUTIONS LOGGED.
                         </div>
                     </div>
@@ -371,25 +399,99 @@
     </div>
 
     <!-- ==========================================
-         JAVASCRIPT LOGIC
+         JAVASCRIPT LOGIC (v5.0 BULLETPROOF)
          ========================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const VALID_CREDS = ["NPSC-2027-001", "NPSC2027001"];
+            const STORAGE_DAILY = 'npsc_v5_daily';
+            const STORAGE_WEEKLY = 'npsc_v5_weekly';
+            const STORAGE_MOCKS = 'npsc_v5_mocks';
+            const STORAGE_SYLLABUS = 'npsc_v5_syllabus';
+
+            let dailyData = loadDaily();
+            let weeklyPunch = loadWeekly();
+            let mockHistory = JSON.parse(localStorage.getItem(STORAGE_MOCKS)) || [];
+            let syllabusData = JSON.parse(localStorage.getItem(STORAGE_SYLLABUS)) || {
+                physics: [{name: "Mechanics", done: false}, {name: "Electrostatics", done: false}],
+                chemistry: [{name: "Mole Concept", done: false}, {name: "Chemical Bonding", done: false}],
+                biology: [{name: "Human Physiology", done: false}, {name: "Genetics", done: false}]
+            };
             
-            // --- CONSTANTS & CONFIG ---
-            const VALID_CREDENTIALS = ["NPSC-2027-001", "NPSC2027001"];
-            const LOCAL_STORAGE_DAILY = 'npsc_daily_data';
-            const LOCAL_STORAGE_WEEKLY = 'npsc_weekly_punch';
-            const LOCAL_STORAGE_MOCKS = 'npsc_mock_history';
-            
-            // --- STATE MANAGEMENT ---
-            let dailyData = loadDailyData();
-            let weeklyPunch = loadWeeklyPunch();
-            let mockHistory = JSON.parse(localStorage.getItem(LOCAL_STORAGE_MOCKS)) || [];
             let chartInstance = null;
             let codeReader = null;
+            let timerInterval = null;
+            let secondsElapsed = 0;
+            let isTimerRunning = false;
 
-            // --- WEEKLY PUNCH-IN MANAGEMENT ---
+            // --- AUDIO FEEDBACK ---
+            function beep() {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.frequency.setValueAtTime(1400, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.04, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.1);
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start(); osc.stop(ctx.currentTime + 0.1);
+                } catch(e){}
+            }
+
+            // --- AUTHENTICATION ---
+            const overlay = document.getElementById('login-overlay');
+            const dashboard = document.getElementById('app-dashboard');
+            const authInput = document.getElementById('auth-input');
+
+            function initScanner() {
+                codeReader = new ZXing.BrowserMultiFormatReader();
+                codeReader.listVideoInputDevices().then(devices => {
+                    if (devices.length > 0) {
+                        codeReader.decodeFromVideoDevice(null, 'scanner-video', (res) => {
+                            if (res) authUser(res.getText());
+                        }).then(() => {
+                            document.getElementById('scanner-placeholder').classList.add('hidden');
+                            document.getElementById('scanner-video').classList.remove('hidden');
+                            document.getElementById('scan-animation').classList.remove('hidden');
+                        }).catch(() => {});
+                    }
+                }).catch(() => {});
+            }
+
+            function authUser(code) {
+                if (VALID_CREDS.includes(code.trim().toUpperCase())) {
+                    beep();
+                    if (codeReader) codeReader.reset();
+                    overlay.style.opacity = '0';
+                    setTimeout(() => {
+                        overlay.classList.add('hidden');
+                        dashboard.classList.remove('hidden');
+                        updateDailyUI();
+                        renderWeeklyGrid();
+                        renderSyllabus();
+                        renderTable();
+                        initChart();
+                    }, 400);
+                } else {
+                    const err = document.getElementById('login-error');
+                    err.classList.remove('hidden');
+                    setTimeout(() => err.classList.add('hidden'), 3000);
+                }
+            }
+
+            document.getElementById('login-btn').addEventListener('click', () => authUser(authInput.value));
+            authInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') authUser(authInput.value); });
+            initScanner();
+
+            document.getElementById('btn-logout').addEventListener('click', () => {
+                dashboard.classList.add('hidden');
+                overlay.classList.remove('hidden');
+                overlay.style.opacity = '1';
+                authInput.value = '';
+                initScanner();
+            });
+
+            // --- WEEKLY PUNCH-IN (LOCKED PERMANENTLY ONCE SET) ---
             const WEEK_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
             function getWeekKey() {
@@ -402,216 +504,139 @@
                 return `${d.getUTCFullYear()}-W${weekNo}`;
             }
 
-            function loadWeeklyPunch() {
-                const currentWeek = getWeekKey();
-                let stored = JSON.parse(localStorage.getItem(LOCAL_STORAGE_WEEKLY));
-                if (!stored || stored.weekKey !== currentWeek) {
-                    const newWeekly = {
-                        weekKey: currentWeek,
-                        records: { Monday: null, Tuesday: null, Wednesday: null, Thursday: null, Friday: null, Saturday: null }
-                    };
-                    localStorage.setItem(LOCAL_STORAGE_WEEKLY, JSON.stringify(newWeekly));
-                    return newWeekly;
+            function loadWeekly() {
+                const wk = getWeekKey();
+                let stored = JSON.parse(localStorage.getItem(STORAGE_WEEKLY));
+                if (!stored || stored.weekKey !== wk) {
+                    const fresh = { weekKey: wk, records: { Monday: null, Tuesday: null, Wednesday: null, Thursday: null, Friday: null, Saturday: null } };
+                    localStorage.setItem(STORAGE_WEEKLY, JSON.stringify(fresh));
+                    return fresh;
                 }
                 return stored;
-            }
-
-            function saveWeeklyPunch() {
-                localStorage.setItem(LOCAL_STORAGE_WEEKLY, JSON.stringify(weeklyPunch));
-                renderWeeklyGrid();
             }
 
             function renderWeeklyGrid() {
-                const gridContainer = document.getElementById('weekly-grid');
+                const grid = document.getElementById('weekly-grid');
                 const badge = document.getElementById('current-day-badge');
-                gridContainer.innerHTML = '';
+                grid.innerHTML = '';
 
-                const todayIndex = new Date().getDay(); // 0 is Sun, 1 is Mon... 6 is Sat
-                const daysMapNum = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday' };
-                const currentDayName = daysMapNum[todayIndex] || 'Sunday';
-
-                badge.textContent = currentDayName.toUpperCase();
+                const todayIdx = new Date().getDay();
+                const mapNum = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday' };
+                const currentDay = mapNum[todayIdx] || 'Sunday';
+                badge.textContent = currentDay.toUpperCase();
 
                 WEEK_DAYS.forEach(day => {
                     const timeVal = weeklyPunch.records[day];
-                    const isToday = (day === currentDayName);
-                    
+                    const isToday = (day === currentDay);
                     const row = document.createElement('div');
                     row.className = `flex justify-between items-center p-2 rounded border ${isToday ? 'bg-brand-blue/10 border-brand-blue/40 text-white' : 'bg-black/30 border-white/5 text-slate-400'}`;
-                    
                     row.innerHTML = `
-                        <span class="text-[11px] font-bold ${isToday ? 'text-brand-blue' : ''}">${day.substring(0,3).toUpperCase()}</span>
+                        <span class="text-[11px] font-bold ${isToday ? 'text-brand-blue' : ''}">${day.toUpperCase()}</span>
                         <span class="font-mono text-[11px] ${timeVal ? 'text-brand-green font-bold' : 'text-slate-600'}">${timeVal ? timeVal : '--:--'}</span>
                     `;
-                    gridContainer.appendChild(row);
+                    grid.appendChild(row);
                 });
             }
 
-            // --- AUTO-RESET LOGIC ---
-            function loadDailyData() {
-                const today = new Date().toLocaleDateString();
-                let stored = JSON.parse(localStorage.getItem(LOCAL_STORAGE_DAILY));
-                if (!stored || stored.date !== today) {
-                    const newData = { date: today, hours: 0, mcqs: 0 };
-                    localStorage.setItem(LOCAL_STORAGE_DAILY, JSON.stringify(newData));
-                    return newData;
+            document.getElementById('btn-punch-in').addEventListener('click', () => {
+                const todayIdx = new Date().getDay();
+                const mapNum = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday' };
+                const currentDay = mapNum[todayIdx];
+
+                if (!currentDay) {
+                    alert("TODAY IS SUNDAY (REST / QA DAY). DUTY REPORTING IS MONDAY TO SATURDAY.");
+                    return;
                 }
-                return stored;
-            }
-
-            function saveDailyData() {
-                localStorage.setItem(LOCAL_STORAGE_DAILY, JSON.stringify(dailyData));
-                updateDailyUI();
-            }
-
-            function saveMockHistory() {
-                localStorage.setItem(LOCAL_STORAGE_MOCKS, JSON.stringify(mockHistory));
-                renderTable();
-                updateChart();
-            }
-
-            // --- AUDIO FEEDBACK ---
-            function playBeep() {
-                try {
-                    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                    const oscillator = audioCtx.createOscillator();
-                    const gainNode = audioCtx.createGain();
-                    oscillator.type = 'square';
-                    oscillator.frequency.setValueAtTime(1200, audioCtx.currentTime); 
-                    gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.1);
-                    oscillator.connect(gainNode);
-                    gainNode.connect(audioCtx.destination);
-                    oscillator.start();
-                    oscillator.stop(audioCtx.currentTime + 0.1);
-                } catch (e) {
-                    console.log("Audio not supported");
-                }
-            }
-
-            // --- AUTHENTICATION (LOGIN) ---
-            const loginOverlay = document.getElementById('login-overlay');
-            const dashboard = document.getElementById('app-dashboard');
-            const authInput = document.getElementById('auth-input');
-            const loginBtn = document.getElementById('login-btn');
-            const loginError = document.getElementById('login-error');
-            const videoElem = document.getElementById('scanner-video');
-            const scannerPlaceholder = document.getElementById('scanner-placeholder');
-            const scanAnimation = document.getElementById('scan-animation');
-
-            function initializeScanner() {
-                codeReader = new ZXing.BrowserMultiFormatReader();
-                
-                setTimeout(() => {
-                    codeReader.listVideoInputDevices().then((videoInputDevices) => {
-                        if (videoInputDevices.length > 0) {
-                            codeReader.decodeFromVideoDevice(null, 'scanner-video', (result, err) => {
-                                if (result) {
-                                    handleAuthentication(result.getText());
-                                }
-                            }).then(() => {
-                                scannerPlaceholder.classList.add('hidden');
-                                videoElem.classList.remove('hidden');
-                                scanAnimation.classList.remove('hidden');
-                            }).catch(err => {
-                                showScannerError();
-                            });
-                        } else {
-                            showScannerError();
-                        }
-                    }).catch((err) => {
-                        showScannerError();
-                    });
-                }, 500);
-            }
-
-            function showScannerError() {
-                scannerPlaceholder.innerHTML = `
-                    <svg class="w-8 h-8 mb-2 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                    <span class="text-brand-gold font-bold">CAMERA BLOCKED BY DEVICE</span><br>
-                    <span class="text-[10px] text-slate-400">Use manual override below (ID: NPSC-2027-001)</span>
-                `;
-            }
-
-            function handleAuthentication(code) {
-                if (VALID_CREDENTIALS.includes(code.trim().toUpperCase())) {
-                    playBeep();
-                    if (codeReader) codeReader.reset();
-                    loginOverlay.style.opacity = '0';
-                    setTimeout(() => {
-                        loginOverlay.classList.add('hidden');
-                        dashboard.classList.remove('hidden');
-                        updateDailyUI();
-                        renderWeeklyGrid();
-                        renderTable();
-                        initChart();
-                    }, 500);
-                } else {
-                    loginError.classList.remove('hidden');
-                    setTimeout(() => loginError.classList.add('hidden'), 3000);
-                }
-            }
-
-            loginBtn.addEventListener('click', () => handleAuthentication(authInput.value));
-            authInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleAuthentication(authInput.value); });
-            
-            initializeScanner();
-
-            // --- DASHBOARD: LOGOUT ---
-            document.getElementById('btn-logout').addEventListener('click', () => {
-                dashboard.classList.add('hidden');
-                loginOverlay.classList.remove('hidden');
-                loginOverlay.style.opacity = '1';
-                authInput.value = '';
-                initializeScanner();
-            });
-
-            // --- DASHBOARD: WEEKLY PUNCH-IN ACTION ---
-            const btnPunchIn = document.getElementById('btn-punch-in');
-
-            btnPunchIn.addEventListener('click', () => {
-                const todayIndex = new Date().getDay();
-                const daysMapNum = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday' };
-                const currentDayName = daysMapNum[todayIndex];
-
-                if (!currentDayName) {
-                    alert("TODAY IS SUNDAY (REST DAY / QA AUDIT DAY). DUTY REPORTING IS MONDAY TO SATURDAY.");
+                if (weeklyPunch.records[currentDay] !== null) {
+                    alert(`ATTENDANCE ALREADY LOCKED FOR ${currentDay.toUpperCase()} AT ${weeklyPunch.records[currentDay]}. CANNOT OVERWRITE.`);
                     return;
                 }
 
                 const now = new Date();
-                let hours = now.getHours();
-                let minutes = now.getMinutes();
-                const ampm = hours >= 12 ? 'PM' : 'AM';
-                hours = hours % 12;
-                hours = hours ? hours : 12; 
-                minutes = minutes < 10 ? '0' + minutes : minutes;
-                
-                weeklyPunch.records[currentDayName] = `${hours}:${minutes} ${ampm}`;
-                playBeep();
-                saveWeeklyPunch();
+                let h = now.getHours(), m = now.getMinutes();
+                const ampm = h >= 12 ? 'PM' : 'AM';
+                h = h % 12 || 12;
+                m = m < 10 ? '0' + m : m;
+
+                weeklyPunch.records[currentDay] = `${h}:${m} ${ampm}`;
+                localStorage.setItem(STORAGE_WEEKLY, JSON.stringify(weeklyPunch));
+                beep();
+                renderWeeklyGrid();
             });
 
-            // --- DASHBOARD: DAILY YIELD & SESSION ---
-            const elDispHours = document.getElementById('display-hours');
-            const elBarHours = document.getElementById('bar-hours');
-            const elDispMcqs = document.getElementById('display-mcqs');
-            const elBarMcqs = document.getElementById('bar-mcqs');
+            // --- DAILY YIELD & LIVE TIMER ---
+            function loadDaily() {
+                const today = new Date().toLocaleDateString();
+                let stored = JSON.parse(localStorage.getItem(STORAGE_DAILY));
+                if (!stored || stored.date !== today) {
+                    const fresh = { date: today, hours: 0, mcqs: 0 };
+                    localStorage.setItem(STORAGE_DAILY, JSON.stringify(fresh));
+                    return fresh;
+                }
+                return stored;
+            }
 
             function updateDailyUI() {
                 const hrs = parseFloat(dailyData.hours).toFixed(1);
-                elDispHours.textContent = `${hrs} / 10.0`;
-                let hrsPercent = Math.min((dailyData.hours / 10) * 100, 100);
-                elBarHours.style.width = `${hrsPercent}%`;
-                if(hrsPercent >= 100) elBarHours.classList.replace('bg-brand-blue', 'bg-brand-green');
-                else elBarHours.classList.replace('bg-brand-green', 'bg-brand-blue');
+                document.getElementById('display-hours').textContent = `${hrs} / 10.0`;
+                let hp = Math.min((dailyData.hours / 10) * 100, 100);
+                const barH = document.getElementById('bar-hours');
+                barH.style.width = `${hp}%`;
+                barH.className = hp >= 100 ? 'bg-brand-green h-1.5 transition-all duration-1000' : 'bg-brand-blue h-1.5 transition-all duration-1000';
 
-                elDispMcqs.textContent = `${dailyData.mcqs} / 200`;
-                let mcqPercent = Math.min((dailyData.mcqs / 200) * 100, 100);
-                elBarMcqs.style.width = `${mcqPercent}%`;
-                if(mcqPercent >= 100) elBarMcqs.classList.replace('bg-brand-gold', 'bg-brand-green');
-                else elBarMcqs.classList.replace('bg-brand-green', 'bg-brand-gold');
+                document.getElementById('display-mcqs').textContent = `${dailyData.mcqs} / 200`;
+                let mp = Math.min((dailyData.mcqs / 200) * 100, 100);
+                const barM = document.getElementById('bar-mcqs');
+                barM.style.width = `${mp}%`;
+                barM.className = mp >= 100 ? 'bg-brand-green h-1.5 transition-all duration-1000' : 'bg-brand-gold h-1.5 transition-all duration-1000';
             }
+
+            // Stopwatch logic
+            const stopwatchDisplay = document.getElementById('stopwatch-display');
+            const btnTimerToggle = document.getElementById('btn-timer-toggle');
+
+            function formatTime(sec) {
+                let hrs = Math.floor(sec / 3600);
+                let mins = Math.floor((sec % 3600) / 60);
+                let s = sec % 60;
+                return `${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            }
+
+            btnTimerToggle.addEventListener('click', () => {
+                if (!isTimerRunning) {
+                    isTimerRunning = true;
+                    btnTimerToggle.textContent = '⏸ PAUSE TIMER';
+                    btnTimerToggle.className = 'flex-grow bg-brand-gold hover:bg-yellow-400 text-black font-bold py-2.5 rounded text-xs font-mono tracking-widest uppercase transition-all';
+                    timerInterval = setInterval(() => {
+                        secondsElapsed++;
+                        stopwatchDisplay.textContent = formatTime(secondsElapsed);
+                    }, 1000);
+                } else {
+                    isTimerRunning = false;
+                    clearInterval(timerInterval);
+                    btnTimerToggle.textContent = '▶ START FOCUS TIMER';
+                    btnTimerToggle.className = 'flex-grow bg-brand-blue hover:bg-sky-400 text-black font-bold py-2.5 rounded text-xs font-mono tracking-widest uppercase transition-all';
+                    
+                    // Add elapsed time directly to daily hours
+                    if (secondsElapsed > 60) {
+                        dailyData.hours += (secondsElapsed / 3600);
+                        localStorage.setItem(STORAGE_DAILY, JSON.stringify(dailyData));
+                        updateDailyUI();
+                        secondsElapsed = 0;
+                        stopwatchDisplay.textContent = '00:00:00';
+                        alert("FOCUS TIME COMMITTED TO DAILY YIELD!");
+                    }
+                }
+            });
+
+            document.getElementById('btn-timer-reset').addEventListener('click', () => {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                secondsElapsed = 0;
+                stopwatchDisplay.textContent = '00:00:00';
+                btnTimerToggle.textContent = '▶ START FOCUS TIMER';
+                btnTimerToggle.className = 'flex-grow bg-brand-blue hover:bg-sky-400 text-black font-bold py-2.5 rounded text-xs font-mono tracking-widest uppercase transition-all';
+            });
 
             document.getElementById('btn-log-session').addEventListener('click', () => {
                 const h = parseInt(document.getElementById('log-hrs').value) || 0;
@@ -620,7 +645,9 @@
                 dailyData.hours += (h + (m / 60));
                 document.getElementById('log-hrs').value = '0';
                 document.getElementById('log-mins').value = '0';
-                saveDailyData();
+                localStorage.setItem(STORAGE_DAILY, JSON.stringify(dailyData));
+                updateDailyUI();
+                beep();
             });
 
             document.getElementById('btn-add-mcqs').addEventListener('click', () => {
@@ -629,19 +656,60 @@
                 if (val && val > 0) {
                     dailyData.mcqs += val;
                     input.value = '';
-                    saveDailyData();
+                    localStorage.setItem(STORAGE_DAILY, JSON.stringify(dailyData));
+                    updateDailyUI();
+                    beep();
                 }
             });
 
-            // --- DASHBOARD: AUDIT LOG (TABLE) ---
+            // --- NCERT SYLLABUS MATRIX ---
+            window.addChapter = function(sub) {
+                const input = document.getElementById(`input-${sub}`);
+                const val = input.value.trim();
+                if(val) {
+                    syllabusData[sub].push({name: val, done: false});
+                    localStorage.setItem(STORAGE_SYLLABUS, JSON.stringify(syllabusData));
+                    input.value = '';
+                    renderSyllabus();
+                }
+            };
+
+            window.toggleChapter = function(sub, idx) {
+                syllabusData[sub][idx].done = !syllabusData[sub][idx].done;
+                localStorage.setItem(STORAGE_SYLLABUS, JSON.stringify(syllabusData));
+                renderSyllabus();
+            };
+
+            window.deleteChapter = function(sub, idx) {
+                syllabusData[sub].splice(idx, 1);
+                localStorage.setItem(STORAGE_SYLLABUS, JSON.stringify(syllabusData));
+                renderSyllabus();
+            };
+
+            function renderSyllabus() {
+                let total = 0, completed = 0;
+                ['physics', 'chemistry', 'biology'].forEach(sub => {
+                    const container = document.getElementById(`list-${sub}`);
+                    container.innerHTML = '';
+                    syllabusData[sub].forEach((ch, idx) => {
+                        total++;
+                        if(ch.done) completed++;
+                        const div = document.createElement('div');
+                        div.className = `flex justify-between items-center p-2 rounded border ${ch.done ? 'bg-brand-green/10 border-brand-green/30 text-white' : 'bg-black/30 border-white/5 text-slate-300'}`;
+                        div.innerHTML = `
+                            <span onclick="toggleChapter('${sub}', ${idx})" class="cursor-pointer truncate flex-grow ${ch.done ? 'line-through text-brand-green' : ''}">${ch.name}</span>
+                            <button onclick="deleteChapter('${sub}', ${idx})" class="text-slate-600 hover:text-red-400 ml-2">×</button>
+                        `;
+                        container.appendChild(div);
+                    });
+                });
+                const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+                document.getElementById('syllabus-progress-text').textContent = `${pct}% COMPLETED (${completed}/${total})`;
+            }
+
+            // --- AUDIT LOG & CHARTS ---
             const tBody = document.getElementById('audit-table-body');
             const emptyState = document.getElementById('empty-state');
-
-            function getStatusData(score) {
-                if (score >= 650) return { text: 'VMMC CLEARED', color: 'bg-green-500/10 text-green-400 border border-green-500/30' };
-                if (score >= 550) return { text: 'ON TRACK', color: 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/30' };
-                return { text: 'NEEDS REVIEW', color: 'bg-red-500/10 text-red-400 border border-red-500/30' };
-            }
 
             function renderTable() {
                 tBody.innerHTML = '';
@@ -650,22 +718,19 @@
                 } else {
                     emptyState.classList.add('hidden');
                     [...mockHistory].reverse().forEach((entry) => {
-                        const status = getStatusData(entry.score);
+                        let stText = 'NEEDS REVIEW', stClass = 'bg-red-500/10 text-red-400 border border-red-500/30';
+                        if (entry.score >= 650) { stText = 'VMMC CLEARED'; stClass = 'bg-green-500/10 text-green-400 border border-green-500/30'; }
+                        else if (entry.score >= 550) { stText = 'ON TRACK'; stClass = 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/30'; }
+
                         const tr = document.createElement('tr');
                         tr.className = 'hover:bg-white/5 transition-colors';
                         tr.innerHTML = `
                             <td class="px-5 py-4 text-slate-400">${entry.date}</td>
                             <td class="px-5 py-4 text-white font-bold uppercase">${entry.module}</td>
                             <td class="px-5 py-4 text-brand-blue">${entry.score}</td>
-                            <td class="px-5 py-4">
-                                <span class="px-3 py-1 rounded text-[10px] tracking-widest ${status.color}">
-                                    ${status.text}
-                                </span>
-                            </td>
+                            <td class="px-5 py-4"><span class="px-3 py-1 rounded text-[10px] tracking-widest ${stClass}">${stText}</span></td>
                             <td class="px-5 py-4 text-center">
-                                <button onclick="deleteMock('${entry.id}')" class="text-slate-600 hover:text-brand-red transition-colors" title="Purge Record">
-                                    <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                                </button>
+                                <button onclick="deleteMock('${entry.id}')" class="text-slate-600 hover:text-brand-red">🗑️</button>
                             </td>
                         `;
                         tBody.appendChild(tr);
@@ -675,76 +740,44 @@
 
             window.deleteMock = function(id) {
                 mockHistory = mockHistory.filter(m => m.id !== id);
-                saveMockHistory();
+                localStorage.setItem(STORAGE_MOCKS, JSON.stringify(mockHistory));
+                renderTable();
+                updateChart();
             };
 
             document.getElementById('btn-add-audit').addEventListener('click', () => {
-                const modInput = document.getElementById('audit-module');
-                const scoreInput = document.getElementById('audit-score');
-                const mod = modInput.value.trim().toUpperCase();
-                const score = parseInt(scoreInput.value);
-                
+                const mod = document.getElementById('audit-module').value.trim().toUpperCase();
+                const score = parseInt(document.getElementById('audit-score').value);
                 if (!mod || isNaN(score) || score < 0 || score > 720) {
-                    alert("INVALID INPUT: Require valid Module ID and score (0-720).");
+                    alert("INVALID INPUT: Enter Module and valid score (0-720).");
                     return;
                 }
-
-                mockHistory.push({
-                    id: Date.now().toString(),
-                    date: new Date().toLocaleDateString('en-GB'),
-                    module: mod,
-                    score: score
-                });
-
-                modInput.value = '';
-                scoreInput.value = '';
-                saveMockHistory();
+                mockHistory.push({ id: Date.now().toString(), date: new Date().toLocaleDateString('en-GB'), module: mod, score: score });
+                document.getElementById('audit-module').value = '';
+                document.getElementById('audit-score').value = '';
+                localStorage.setItem(STORAGE_MOCKS, JSON.stringify(mockHistory));
+                renderTable();
+                updateChart();
+                beep();
             });
 
-            // --- DASHBOARD: ANALYTICS CHART ---
             function initChart() {
                 const ctx = document.getElementById('qa-chart').getContext('2d');
                 Chart.defaults.color = '#64748b';
                 Chart.defaults.font.family = "'JetBrains Mono', monospace";
-
                 if (chartInstance) chartInstance.destroy();
 
                 chartInstance = new Chart(ctx, {
                     type: 'line',
                     data: getChartData(),
                     options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: { display: false },
-                            tooltip: {
-                                backgroundColor: 'rgba(7, 11, 18, 0.95)',
-                                titleColor: '#fbbf24',
-                                bodyColor: '#f8fafc',
-                                borderColor: 'rgba(251, 191, 36, 0.3)',
-                                borderWidth: 1,
-                                padding: 12,
-                                displayColors: false,
-                                titleFont: { family: "'JetBrains Mono', monospace", size: 11 },
-                                bodyFont: { family: "'JetBrains Mono', monospace", size: 13 }
-                            }
-                        },
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
                         scales: {
-                            y: {
-                                min: 0,
-                                max: 720,
-                                grid: { color: 'rgba(255, 255, 255, 0.03)' },
-                                ticks: { stepSize: 100, font: { size: 10 } }
-                            },
-                            x: {
-                                grid: { display: false },
-                                ticks: { font: { size: 10 } }
-                            }
+                            y: { min: 0, max: 720, grid: { color: 'rgba(255, 255, 255, 0.03)' }, ticks: { stepSize: 100 } },
+                            x: { grid: { display: false } }
                         },
-                        elements: {
-                            line: { tension: 0.3, borderWidth: 2 },
-                            point: { radius: 3, hoverRadius: 6, backgroundColor: '#fbbf24', borderWidth: 2, borderColor: '#000' }
-                        }
+                        elements: { line: { tension: 0.3, borderWidth: 2 }, point: { radius: 4, backgroundColor: '#fbbf24' } }
                     }
                 });
             }
@@ -752,13 +785,7 @@
             function getChartData() {
                 return {
                     labels: mockHistory.length > 0 ? mockHistory.map(m => m.module) : ['NO DATA'],
-                    datasets: [{
-                        label: 'Official Score',
-                        data: mockHistory.length > 0 ? mockHistory.map(m => m.score) : [0],
-                        borderColor: '#0ea5e9',
-                        backgroundColor: 'rgba(14, 165, 233, 0.05)',
-                        fill: true
-                    }]
+                    datasets: [{ label: 'Score', data: mockHistory.length > 0 ? mockHistory.map(m => m.score) : [0], borderColor: '#0ea5e9', backgroundColor: 'rgba(14, 165, 233, 0.05)', fill: true }]
                 };
             }
 
@@ -769,31 +796,16 @@
                 }
             }
 
-            // --- DASHBOARD: CSV EXPORT ---
             document.getElementById('btn-export').addEventListener('click', () => {
-                if (mockHistory.length === 0) {
-                    alert("NO EXECUTIONS LOGGED TO EXPORT.");
-                    return;
-                }
-
-                const headers = ["Date Executed", "Module ID", "Score", "Status"];
-                const rows = mockHistory.map(m => {
-                    const statusText = m.score >= 650 ? "VMMC CLEARED" : (m.score >= 550 ? "ON TRACK" : "NEEDS REVIEW");
-                    return [m.date, `"${m.module}"`, m.score, `"${statusText}"`].join(',');
-                });
-                
-                const csvContent = [headers.join(','), ...rows].join('\n');
-                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-                const url = URL.createObjectURL(blob);
-                
+                if (mockHistory.length === 0) { alert("NO DATA TO EXPORT."); return; }
+                const headers = ["Date", "Module", "Score", "Status"];
+                const rows = mockHistory.map(m => [m.date, `"${m.module}"`, m.score, m.score >= 650 ? "VMMC" : "REVIEW"].join(','));
+                const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' });
                 const link = document.createElement("a");
-                link.setAttribute("href", url);
-                link.setAttribute("download", `NPSC_AUDIT_LOG_${new Date().toISOString().split('T')[0]}.csv`);
-                document.body.appendChild(link);
+                link.href = URL.createObjectURL(blob);
+                link.download = `NPSC_AUDIT_${new Date().toISOString().split('T')[0]}.csv`;
                 link.click();
-                document.body.removeChild(link);
             });
-
         });
     </script>
 </body>
