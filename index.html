@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEET Prep & Select Co. | Executive Terminal</title>
+    <title>NEET Prep & Select Co. | Global HQ Terminal v8.0</title>
     
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
     
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS (Titan Config) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -22,8 +22,9 @@
                     },
                     colors: {
                         brand: {
-                            black: '#070b12',
-                            slate: '#131c2d',
+                            obsidian: '#050914',
+                            panel: '#0d1326',
+                            border: '#1e293b',
                             blue: '#0ea5e9',
                             gold: '#fbbf24',
                             red: '#ef4444',
@@ -35,398 +36,360 @@
         }
     </script>
 
-    <!-- Chart.js & ZXing Libraries -->
+    <!-- External Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://unpkg.com/@zxing/library@latest"></script>
 
+    <!-- Ultimate Custom CSS -->
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #070b12;
-            color: #e2e8f0;
-            overflow-x: hidden;
+            background-color: #050914;
+            color: #f8fafc;
+            /* High-end tech grid background */
             background-image: 
-                linear-gradient(rgba(14, 165, 233, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(14, 165, 233, 0.03) 1px, transparent 1px);
-            background-size: 30px 30px;
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 32px 32px;
         }
 
-        .glass-panel {
-            background: rgba(19, 28, 45, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        /* Neumorphic Glass Panels */
+        .titan-panel {
+            background: linear-gradient(145deg, #0d1326, #0a0f1d);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.05);
         }
 
-        .glass-input {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .titan-header {
+            background-color: rgba(5, 9, 20, 0.6);
+            border-bottom: 1px solid #1e293b;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .titan-input {
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1px solid #1e293b;
             color: white;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .glass-input:focus {
+        .titan-input:focus {
             outline: none;
             border-color: #fbbf24;
-            box-shadow: 0 0 12px rgba(251, 191, 36, 0.2);
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.15);
+            background-color: rgba(0, 0, 0, 0.6);
         }
 
-        /* Custom Scrollbar */
+        /* Stealth Scrollbar for Tablet */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #070b12; }
+        ::-webkit-scrollbar-track { background: #050914; }
         ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
-
-        /* Scanner Animation */
-        .scan-line {
-            position: absolute;
-            width: 100%;
-            height: 2px;
-            background: #0ea5e9;
-            box-shadow: 0 0 15px #0ea5e9, 0 0 30px #0ea5e9;
-            animation: scan 2s linear infinite;
-        }
-        @keyframes scan {
-            0% { top: 0; opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { top: 100%; opacity: 0; }
-        }
-
-        .pulse-dot {
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
     </style>
 </head>
 <body class="min-h-screen selection:bg-brand-gold selection:text-black flex flex-col">
 
     <!-- ==========================================
-         LOGIN OVERLAY 
+         EXECUTIVE NAVIGATION BAR (Fixed Top)
          ========================================== -->
-    <div id="login-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-brand-black/95 backdrop-blur-md transition-opacity duration-500">
-        <div class="glass-panel p-8 rounded-xl w-full max-w-md relative overflow-hidden border-t-2 border-t-brand-gold">
+    <nav class="sticky top-0 z-50 bg-[#050914]/95 backdrop-blur-xl border-b border-brand-border px-6 py-4 shadow-2xl">
+        <div class="max-w-[1920px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
             
-            <div class="text-center mb-8">
-                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fbbf24'><path d='M12 2L2 22h20L12 2zm0 4.5l7.5 13.5h-15L12 6.5z'/></svg>" class="w-12 h-12 mx-auto mb-3 opacity-90">
-                <h1 class="text-2xl font-bold text-white tracking-widest uppercase">NEET PREP & SELECT CO.</h1>
-                <p class="text-[10px] text-brand-gold mt-1 uppercase tracking-widest font-mono">Global Headquarters | R&D Division</p>
-                <p class="text-[9px] text-slate-500 mt-1 uppercase tracking-widest font-mono">100 Wall Street, Suite 4500 New York, NY 10005 USA</p>
-            </div>
-
-            <!-- Scanner Box -->
-            <div class="relative w-full aspect-video bg-black rounded-lg overflow-hidden border border-slate-700 mb-6 flex items-center justify-center shadow-inner">
-                <video id="scanner-video" class="w-full h-full object-cover hidden"></video>
-                <div id="scanner-placeholder" class="text-brand-blue font-mono text-xs flex flex-col items-center text-center px-4">
-                    <svg class="w-8 h-8 mb-2 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"></path></svg>
-                    Initializing Biometric/ID Scanner...
+            <!-- Corporate Identity -->
+            <div class="flex items-center gap-5 w-full md:w-auto">
+                <div class="w-12 h-12 bg-gradient-to-br from-brand-gold to-yellow-600 rounded flex items-center justify-center font-black text-black text-2xl shadow-[0_0_20px_rgba(251,191,36,0.3)] shrink-0 border border-yellow-300">
+                    N
                 </div>
-                <div class="scan-line hidden" id="scan-animation"></div>
-            </div>
-
-            <!-- Manual Override -->
-            <div class="space-y-4">
-                <div class="relative">
-                    <input type="text" id="auth-input" placeholder="Enter ID: NPSC-2027-001" class="glass-input w-full px-4 py-3 rounded-lg text-sm font-mono tracking-wider text-center" autocomplete="off" uppercase>
-                </div>
-                <button id="login-btn" class="w-full bg-brand-gold hover:bg-yellow-400 text-black font-bold py-3 rounded-lg transition-all shadow-[0_0_15px_rgba(251,191,36,0.2)] hover:shadow-[0_0_25px_rgba(251,191,36,0.4)] tracking-widest">
-                    AUTHORIZE ACCESS
-                </button>
-                <p id="login-error" class="text-brand-red text-xs text-center hidden font-mono">⚠️ ACCESS DENIED. INVALID CREDENTIALS.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==========================================
-         MAIN DASHBOARD 
-         ========================================== -->
-    <div id="app-dashboard" class="hidden w-full h-screen flex flex-col max-w-[1920px] mx-auto">
-        
-        <!-- CORPORATE HEADER - FIXED TO SHOW FULLY ON TABLET -->
-        <header class="w-full glass-panel border-b border-white/10 px-6 py-4 flex flex-col md:flex-row justify-between items-start md:items-center z-10 relative gap-4 md:gap-0">
-            <div class="flex items-center gap-4">
-                <div class="w-10 h-10 bg-brand-gold rounded flex items-center justify-center font-bold text-black text-2xl">N</div>
                 <div>
-                    <h1 class="text-base font-bold text-white tracking-widest uppercase">NEET PREP & SELECT CO.</h1>
-                    <p class="text-[10px] text-brand-gold uppercase tracking-widest font-mono mt-0.5">RESEARCH & PERFORMANCE DIVISION</p>
-                    <p class="text-[9px] text-slate-400 font-mono tracking-widest">100 WALL STREET, SUITE 4500 NEW YORK, NY 10005 USA</p>
+                    <h1 class="text-xl font-black text-white tracking-[0.2em] uppercase leading-tight">NEET PREP & SELECT CO.</h1>
+                    <p class="text-[11px] text-brand-gold font-mono tracking-widest uppercase mt-0.5">Research & Performance Division</p>
+                    <p class="text-[10px] text-slate-500 font-mono tracking-widest uppercase mt-0.5">100 Wall Street, Suite 4500 New York, NY 10005 USA</p>
                 </div>
             </div>
             
-            <div class="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6 w-full md:w-auto bg-black/30 md:bg-transparent p-3 md:p-0 rounded border border-white/5 md:border-none">
-                <div class="text-left md:text-right">
-                    <p class="text-[10px] text-brand-gold uppercase tracking-widest font-mono">Monthly Base Salary</p>
-                    <p class="text-sm text-white font-bold">$10,000 USD (Prorated)</p>
+            <!-- Compensation & Target Blueprint -->
+            <div class="flex flex-row items-center gap-6 md:gap-8 bg-[#0a0f1d] p-3 rounded-lg border border-brand-border shadow-inner w-full md:w-auto overflow-x-auto">
+                <div class="text-right shrink-0">
+                    <p class="text-[10px] text-slate-400 uppercase tracking-widest font-mono">Monthly Base Salary</p>
+                    <p class="text-sm text-brand-green font-black tracking-wide">$10,000 USD <span class="text-[10px] text-slate-500 font-medium">(Prorated)</span></p>
                 </div>
-                <div class="h-px md:h-8 w-full md:w-px bg-white/10"></div>
-                <div class="text-left md:text-right">
-                    <p class="text-[10px] text-brand-blue uppercase tracking-widest font-mono">Promotion Bonus</p>
-                    <p class="text-sm text-white font-bold">MBBS Seat (VMMC, ND)</p>
+                <div class="w-px h-10 bg-brand-border shrink-0"></div>
+                <div class="text-left shrink-0">
+                    <p class="text-[10px] text-slate-400 uppercase tracking-widest font-mono">Promotion Bonus</p>
+                    <p class="text-sm text-brand-gold font-black tracking-wide">MBBS SEAT <span class="text-[10px] text-brand-blue font-bold">(VMMC, ND)</span></p>
                 </div>
             </div>
-        </header>
 
-        <div class="flex-grow flex flex-col md:flex-row gap-6 p-4 md:p-6 lg:p-8 overflow-hidden h-full">
-            
-            <!-- SIDEBAR -->
-            <aside class="w-full md:w-80 glass-panel rounded-xl flex flex-col h-full overflow-y-auto shrink-0 border-t-2 border-t-brand-blue">
-                <!-- Profile Info -->
-                <div class="p-6 border-b border-white/5 relative overflow-hidden">
-                    <div class="absolute top-0 right-0 p-4 opacity-10">
-                        <svg class="w-24 h-24 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </div>
+    </nav>
+
+    <!-- MAIN DASHBOARD GRID (Natural Scroll enabled) -->
+    <div class="max-w-[1920px] mx-auto w-full flex-grow p-4 md:p-6 lg:p-8">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-8 items-start">
+                        <!-- ==============================================
+                 LEFT SIDEBAR (Profile, Roster, Directives)
+                 ============================================== -->
+            <aside class="xl:col-span-3 space-y-6 xl:space-y-8 flex flex-col">
+                
+                <!-- 1. EXECUTIVE PROFILE CARD -->
+                <div class="titan-panel overflow-hidden border-t-4 border-t-brand-blue relative">
+                    <!-- Tech background graphic -->
+                    <div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
+                        <svg class="w-32 h-32 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                     </div>
-                    <div class="relative z-10 flex items-start gap-4">
-                        <div class="relative mt-1">
-                            <!-- PHOTO READY ELEMENT -->
-                            <img src="photo.jpg" alt="Aman Jha" onerror="this.outerHTML='<div class=\'w-14 h-14 rounded bg-slate-800 border border-brand-gold flex items-center justify-center text-xl font-bold font-mono text-brand-gold\'>AJ</div>'" class="w-14 h-14 rounded border border-brand-gold object-cover shadow-[0_0_10px_rgba(251,191,36,0.2)]">
-                            <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-brand-green rounded-full pulse-dot"></div>
-                        </div>
-                        <div>
-                            <h2 class="font-bold text-white text-lg leading-tight uppercase tracking-wide">Aman Jha</h2>
-                            <p class="text-[11px] text-brand-gold font-mono mt-1">ID: NPSC-2027-001</p>
-                            <p class="text-[11px] text-brand-blue font-mono mt-0.5 uppercase">Junior Research Associate</p>
-                            <p class="text-[10px] text-slate-400 font-mono mt-0.5">Dept: NEET Study & Performance</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- WEEKLY PUNCH-IN MATRIX (MON - SAT) [LOCKED & SECURE] -->
-                <div class="px-5 py-4 border-b border-white/5 bg-black/20">
-                    <div class="flex justify-between items-center mb-3">
-                        <span class="text-[10px] text-brand-gold font-mono uppercase tracking-widest">Duty Roster (Mon-Sat)</span>
-                        <span id="current-day-badge" class="text-[9px] bg-brand-blue/20 text-brand-blue border border-brand-blue/30 px-2 py-0.5 rounded font-mono">--</span>
-                    </div>
-
-                    <!-- Days Grid -->
-                    <div id="weekly-grid" class="space-y-1.5 mb-3 font-mono text-xs">
-                        <!-- Populated by JS -->
-                    </div>
-
-                    <button id="btn-punch-in" class="w-full bg-brand-green/20 hover:bg-brand-green/30 text-brand-green border border-brand-green/40 py-2.5 rounded text-xs font-mono transition-all shadow-[0_0_10px_rgba(16,185,129,0.1)] tracking-widest uppercase font-bold">
-                        REPORT FOR TODAY'S DUTY
-                    </button>
-                </div>
-
-                <!-- Daily Directives (From PDF) -->
-                <div class="p-6 flex-grow">
-                    <h3 class="text-[10px] text-slate-500 uppercase tracking-widest font-mono mb-4 border-b border-white/5 pb-2">Non-Negotiable Directives</h3>
-                    <ul class="space-y-3">
-                        <li class="flex items-start gap-3 text-sm bg-black/40 p-3 rounded border border-white/5 shadow-inner">
-                            <svg class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div>
-                                <span class="text-slate-300 block font-medium">200 High-Yield MCQs</span>
-                                <span class="text-[10px] text-slate-500 font-mono">100% completion required</span>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-3 text-sm bg-black/40 p-3 rounded border border-white/5 shadow-inner">
-                            <svg class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div>
-                                <span class="text-slate-300 block font-medium">10 Net Hours Focus</span>
-                                <span class="text-[10px] text-slate-500 font-mono">Strict 9:00 AM Reporting</span>
-                            </div>
-                        </li>
-                        <li class="flex items-start gap-3 text-sm bg-black/40 p-3 rounded border border-white/5 shadow-inner">
-                            <svg class="w-4 h-4 text-brand-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
-                            <div>
-                                <span class="text-slate-300 block font-medium">Physical Protocol</span>
-                                <span class="text-[10px] text-slate-500 font-mono">1 Hr Walk + 1 Hr Exercise</span>
-                            </div>
-                        </li>
-                    </ul>
                     
-                    <!-- Official Motto -->
-                    <div class="mt-6 p-4 border border-brand-gold/30 bg-brand-gold/5 rounded text-center">
-                        <p class="text-[10px] font-mono text-brand-gold tracking-widest leading-relaxed uppercase">
+                    <div class="p-6 relative z-10 flex flex-col items-center text-center">
+                        <div class="relative mb-4">
+                            <!-- Aapki photo yahan automatically aayegi -->
+                            <img src="photo.jpg" alt="Aman Jha" onerror="this.outerHTML='<div class=\'w-24 h-24 rounded-lg bg-[#050914] border-2 border-brand-gold flex items-center justify-center text-3xl font-black font-mono text-brand-gold shadow-[0_0_15px_rgba(251,191,36,0.2)]\'>AJ</div>'" class="w-24 h-24 rounded-lg border-2 border-brand-gold object-cover bg-[#050914] shadow-[0_0_20px_rgba(251,191,36,0.15)] relative z-10">
+                            <!-- Live status indicator -->
+                            <div class="absolute -bottom-2 -right-2 w-4 h-4 bg-brand-green rounded-full border-2 border-[#0d1326] shadow-[0_0_10px_rgba(16,185,129,0.8)] z-20"></div>
+                        </div>
+                        <h2 class="text-2xl font-black text-white uppercase tracking-widest">Aman Jha</h2>
+                        <p class="text-[11px] text-brand-gold font-mono tracking-widest mt-1 bg-brand-gold/10 px-3 py-1 rounded border border-brand-gold/20">ID: NPSC-2027-001</p>
+                        <p class="text-xs text-brand-blue font-bold uppercase tracking-widest mt-3">Junior Research Associate</p>
+                    </div>
+                </div>
+
+                <!-- 2. SECURE DUTY ROSTER (PUNCH-IN) -->
+                <div class="titan-panel border-t-4 border-t-brand-green">
+                    <div class="titan-header px-6 py-4 flex justify-between items-center">
+                        <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Duty Roster</h3>
+                        <span id="current-day-badge" class="px-2 py-1 bg-[#050914] border border-brand-green/30 rounded text-[9px] text-brand-green font-mono uppercase font-bold shadow-[0_0_10px_rgba(16,185,129,0.1)]">--</span>
+                    </div>
+                    <div class="p-6">
+                        <div id="weekly-grid" class="space-y-2 mb-6">
+                            <!-- JS will generate Monday-Saturday grid here -->
+                        </div>
+                        <button id="btn-punch-in" class="w-full bg-brand-green hover:bg-emerald-400 text-[#050914] font-black py-4 rounded-lg text-sm font-mono uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(16,185,129,0.2)] hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] hover:-translate-y-0.5">
+                            REPORT FOR TODAY'S DUTY
+                        </button>
+                        <p class="text-center text-[10px] text-slate-500 font-mono mt-3 uppercase tracking-wider">🔒 Time locks permanently</p>
+                    </div>
+                </div>
+
+                <!-- 3. NON-NEGOTIABLE DIRECTIVES -->
+                <div class="titan-panel border-t-4 border-t-brand-gold">
+                    <div class="titan-header px-6 py-4">
+                        <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Core Directives</h3>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="bg-[#050914] p-3.5 rounded-lg border border-brand-border flex items-center gap-4">
+                            <div class="w-2.5 h-2.5 rounded-full bg-brand-gold shadow-[0_0_8px_rgba(251,191,36,0.6)] shrink-0"></div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-200 tracking-wide">200 High-Yield MCQs</p>
+                                <p class="text-[10px] text-slate-500 font-mono uppercase">100% completion required</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#050914] p-3.5 rounded-lg border border-brand-border flex items-center gap-4">
+                            <div class="w-2.5 h-2.5 rounded-full bg-brand-blue shadow-[0_0_8px_rgba(14,165,233,0.6)] shrink-0"></div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-200 tracking-wide">10 Net Hours Focus</p>
+                                <p class="text-[10px] text-slate-500 font-mono uppercase">Strict 9:00 AM Reporting</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#050914] p-3.5 rounded-lg border border-brand-border flex items-center gap-4">
+                            <div class="w-2.5 h-2.5 rounded-full bg-brand-red shadow-[0_0_8px_rgba(239,68,68,0.6)] shrink-0"></div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-200 tracking-wide">Physical Protocol</p>
+                                <p class="text-[10px] text-slate-500 font-mono uppercase">1 Hr Walk + 1 Hr Exercise</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. OFFICIAL MOTTO & EXPORT -->
+                <div class="mt-auto space-y-4">
+                    <div class="border border-brand-gold/30 bg-brand-gold/5 rounded-lg p-5 text-center shadow-[inset_0_0_20px_rgba(251,191,36,0.05)]">
+                        <p class="text-xs font-mono text-brand-gold tracking-[0.15em] leading-relaxed uppercase font-bold">
                             "REPORT FOR DUTY.<br>COMPLETE TODAY'S SESSION.<br>FUTURE STARTS NOW."
                         </p>
                     </div>
-                </div>
-
-                <!-- Actions -->
-                <div class="p-6 border-t border-white/5 space-y-3 bg-black/20">
-                    <button id="btn-export" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono py-3 rounded border border-white/10 transition-colors flex justify-center items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                        DOWNLOAD CSV LOGS
-                    </button>
-                    <button id="btn-logout" class="w-full bg-red-900/20 hover:bg-red-900/40 text-red-400 text-xs font-mono py-3 rounded border border-red-500/20 transition-colors">
-                        TERMINATE SESSION
+                    
+                    <button id="btn-export" class="w-full bg-[#050914] hover:bg-[#0d1326] border border-brand-border text-slate-300 font-bold py-3.5 rounded-lg text-xs font-mono uppercase tracking-widest transition-all shadow-lg hover:border-brand-gold/30 hover:text-brand-gold">
+                        📥 DOWNLOAD CSV LOGS
                     </button>
                 </div>
             </aside>
-
-            <!-- MAIN CONTENT AREA -->
-            <main class="flex-grow grid grid-cols-1 xl:grid-cols-2 gap-6 overflow-y-auto pr-2 pb-6">
+                        <!-- ==============================================
+                 RIGHT MAIN AREA (Widgets) - 9 Cols
+                 ============================================== -->
+            <main class="xl:col-span-9 space-y-6 xl:space-y-8 flex flex-col h-full">
                 
-                <!-- WIDGET 1: Session Logger -->
-                <div class="glass-panel rounded-xl p-6 flex flex-col justify-between border-t-2 border-t-brand-blue">
-                    <div>
-                        <div class="flex justify-between items-start mb-6">
-                            <div>
-                                <h3 class="text-lg font-bold text-white uppercase tracking-wider">Session Logger</h3>
-                                <p class="text-[10px] text-slate-400 font-mono">Add focus blocks manually</p>
-                            </div>
-                            <span class="px-2 py-1 bg-brand-blue/10 text-brand-blue border border-brand-blue/20 rounded text-[10px] font-mono">ACTIVE DUTY</span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-4 mb-4">
-                            <div>
-                                <label class="block text-[10px] text-brand-gold uppercase tracking-widest font-mono mb-2 text-center">Hours</label>
-                                <input type="number" id="log-hrs" min="0" max="24" value="0" class="glass-input w-full px-4 py-3 rounded text-xl text-center font-mono text-white">
-                            </div>
-                            <div>
-                                <label class="block text-[10px] text-brand-gold uppercase tracking-widest font-mono mb-2 text-center">Minutes</label>
-                                <input type="number" id="log-mins" min="0" max="59" value="0" step="5" class="glass-input w-full px-4 py-3 rounded text-xl text-center font-mono text-white">
-                            </div>
-                        </div>
-                    </div>
-                    <button id="btn-log-session" class="w-full bg-brand-blue/10 hover:bg-brand-blue/20 text-brand-blue border border-brand-blue/30 py-3 rounded font-mono text-sm transition-colors mt-4 tracking-widest">
-                        COMMIT SESSION TIME
-                    </button>
-                </div>
-
-                <!-- WIDGET 2: Daily Yield Progress -->
-                <div class="glass-panel rounded-xl p-6 border-t-2 border-t-brand-gold">
-                    <h3 class="text-lg font-bold text-white uppercase tracking-wider mb-1">Daily Yield Metrics</h3>
-                    <p class="text-[10px] text-slate-400 font-mono mb-6">Auto-resets at 00:00</p>
+                <!-- ROW 1: Execution & Yield -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 xl:gap-8">
                     
-                    <!-- Hours Target -->
-                    <div class="mb-6 bg-black/30 p-4 rounded border border-white/5">
-                        <div class="flex justify-between text-sm mb-3">
-                            <span class="text-slate-300 font-mono text-xs uppercase">Net Hours (Target: 10)</span>
-                            <span id="display-hours" class="text-brand-blue font-mono font-bold">0.0 / 10.0</span>
+                    <!-- Session Logger -->
+                    <div class="titan-panel border-t-4 border-t-brand-blue flex flex-col">
+                        <div class="titan-header px-6 py-4 flex justify-between items-center">
+                            <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Session Logger</h3>
+                            <span class="px-2 py-1 bg-brand-blue/10 text-brand-blue rounded text-[9px] font-mono tracking-widest border border-brand-blue/20">MANUAL COMMIT</span>
                         </div>
-                        <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
-                            <div id="bar-hours" class="bg-brand-blue h-1.5 transition-all duration-1000 w-0 shadow-[0_0_10px_rgba(14,165,233,0.8)]"></div>
-                        </div>
-                    </div>
-
-                    <!-- MCQs Target -->
-                    <div class="bg-black/30 p-4 rounded border border-white/5">
-                        <div class="flex justify-between text-sm mb-3">
-                            <span class="text-slate-300 font-mono text-xs uppercase">MCQs (Target: 200)</span>
-                            <span id="display-mcqs" class="text-brand-gold font-mono font-bold">0 / 200</span>
-                        </div>
-                        <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden mb-4">
-                            <div id="bar-mcqs" class="bg-brand-gold h-1.5 transition-all duration-1000 w-0 shadow-[0_0_10px_rgba(251,191,36,0.8)]"></div>
-                        </div>
-                        
-                        <div class="flex gap-2">
-                            <input type="number" id="add-mcqs-input" placeholder="Qty" min="1" class="glass-input w-20 px-2 py-2 rounded text-sm text-center font-mono">
-                            <button id="btn-add-mcqs" class="flex-grow bg-brand-gold/10 hover:bg-brand-gold/20 text-brand-gold border border-brand-gold/30 py-2 rounded text-xs font-mono transition-colors tracking-widest uppercase font-bold">
-                                QUICK ADD MCQs
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div class="flex gap-4 mb-6">
+                                <div class="w-1/2">
+                                    <label class="block text-[10px] text-brand-blue uppercase tracking-widest font-mono mb-2">Hours</label>
+                                    <input type="number" id="log-hrs" min="0" max="24" value="0" class="titan-input w-full px-4 py-3.5 rounded-lg text-2xl text-center font-mono font-black shadow-inner">
+                                </div>
+                                <div class="w-1/2">
+                                    <label class="block text-[10px] text-brand-blue uppercase tracking-widest font-mono mb-2">Minutes</label>
+                                    <input type="number" id="log-mins" min="0" max="59" value="0" step="5" class="titan-input w-full px-4 py-3.5 rounded-lg text-2xl text-center font-mono font-black shadow-inner">
+                                </div>
+                            </div>
+                            <button id="btn-log-session" class="w-full bg-brand-blue/10 hover:bg-brand-blue hover:text-[#050914] text-brand-blue border border-brand-blue/30 py-4 rounded-lg text-xs font-mono uppercase tracking-widest transition-all font-black mt-auto">
+                                COMMIT TIME TO YIELD
                             </button>
                         </div>
                     </div>
-                </div>
 
-                <!-- WIDGET 3: Analytics Chart -->
-                <div class="glass-panel rounded-xl p-6 xl:col-span-2 border-t-2 border-t-brand-blue">
-                    <div class="flex justify-between items-start mb-6">
-                        <div>
-                            <h3 class="text-lg font-bold text-white uppercase tracking-wider">Sunday QA Analytics</h3>
-                            <p class="text-[10px] text-slate-400 font-mono">Mock Test Performance Trajectory</p>
+                    <!-- Daily Yield Metrics -->
+                    <div class="titan-panel border-t-4 border-t-brand-gold flex flex-col">
+                        <div class="titan-header px-6 py-4 flex justify-between items-center">
+                            <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Daily Yield Metrics</h3>
+                            <span class="px-2 py-1 bg-brand-gold/10 text-brand-gold rounded text-[9px] font-mono tracking-widest border border-brand-gold/20">AUTO-RESETS AT 00:00</span>
+                        </div>
+                        <div class="p-6 flex-grow">
+                            <!-- Hours Progress -->
+                            <div class="mb-6">
+                                <div class="flex justify-between text-xs font-mono mb-2">
+                                    <span class="text-slate-400 uppercase tracking-widest">Focus Hrs (Target: 10)</span>
+                                    <span id="display-hours" class="text-brand-blue font-black text-sm tracking-wide">0.0 / 10.0</span>
+                                </div>
+                                <div class="w-full bg-[#050914] rounded-full h-2.5 overflow-hidden border border-brand-border shadow-inner">
+                                    <div id="bar-hours" class="bg-brand-blue h-full transition-all duration-1000 w-0 shadow-[0_0_10px_rgba(14,165,233,0.8)] relative"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- MCQs Progress -->
+                            <div class="mb-7">
+                                <div class="flex justify-between text-xs font-mono mb-2">
+                                    <span class="text-slate-400 uppercase tracking-widest">MCQs (Target: 200)</span>
+                                    <span id="display-mcqs" class="text-brand-gold font-black text-sm tracking-wide">0 / 200</span>
+                                </div>
+                                <div class="w-full bg-[#050914] rounded-full h-2.5 overflow-hidden border border-brand-border shadow-inner">
+                                    <div id="bar-mcqs" class="bg-brand-gold h-full transition-all duration-1000 w-0 shadow-[0_0_10px_rgba(251,191,36,0.8)] relative"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Quick Add MCQs -->
+                            <div class="flex gap-3">
+                                <input type="number" id="add-mcqs-input" placeholder="Qty" min="1" class="titan-input w-24 px-3 py-3 rounded-lg text-sm text-center font-mono font-bold">
+                                <button id="btn-add-mcqs" class="flex-grow bg-brand-gold/10 hover:bg-brand-gold hover:text-[#050914] text-brand-gold border border-brand-gold/30 py-3 rounded-lg text-xs font-mono uppercase tracking-widest transition-all font-black">
+                                    QUICK ADD MCQs
+                                </button>
+                            </div>
                         </div>
                     </div>
-                    <div class="w-full h-72 relative bg-black/20 rounded p-4 border border-white/5">
-                        <canvas id="qa-chart"></canvas>
-                    </div>
+
                 </div>
 
-                <!-- WIDGET 4: Audit Log Table -->
-                <div class="glass-panel rounded-xl p-6 xl:col-span-2 flex flex-col border-t-2 border-t-brand-gold">
-                    <div class="mb-6">
-                        <h3 class="text-lg font-bold text-white uppercase tracking-wider">Quality Assurance Audit Log</h3>
-                        <p class="text-[10px] text-slate-400 font-mono">Official execution records</p>
+                <!-- ROW 2: Sunday QA Analytics -->
+                <div class="titan-panel border-t-4 border-t-brand-blue">
+                    <div class="titan-header px-6 py-4 flex justify-between items-center">
+                        <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Sunday QA Trajectory</h3>
+                        <span class="text-[9px] text-slate-400 font-mono tracking-widest uppercase">Target 690+ Verification</span>
                     </div>
-                    
-                    <!-- Input Form -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6 bg-black/30 p-4 rounded border border-white/5">
-                        <input type="text" id="audit-module" placeholder="Module (e.g. CST-1)" class="glass-input px-4 py-2.5 rounded text-sm font-mono uppercase">
-                        <input type="number" id="audit-score" placeholder="Score (0-720)" min="0" max="720" class="glass-input px-4 py-2.5 rounded text-sm font-mono">
-                        <button id="btn-add-audit" class="bg-brand-green/10 hover:bg-brand-green/20 text-brand-green border border-brand-green/30 py-2.5 rounded text-xs font-mono transition-colors tracking-widest font-bold">
-                            LOG EXAM RESULT
-                        </button>
-                    </div>
-
-                    <!-- Table -->
-                    <div class="flex-grow overflow-x-auto rounded border border-white/10 bg-black/20">
-                        <table class="w-full text-left border-collapse whitespace-nowrap">
-                            <thead>
-                                <tr class="bg-black/60 text-brand-gold text-[10px] uppercase tracking-widest font-mono">
-                                    <th class="px-5 py-4 font-normal">Date Executed</th>
-                                    <th class="px-5 py-4 font-normal">Module ID</th>
-                                    <th class="px-5 py-4 font-normal">Score</th>
-                                    <th class="px-5 py-4 font-normal">Status</th>
-                                    <th class="px-5 py-4 font-normal text-center">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="audit-table-body" class="text-sm divide-y divide-white/5 font-mono">
-                                <!-- Rows generated by JS -->
-                            </tbody>
-                        </table>
-                        <div id="empty-state" class="p-12 text-center text-slate-600 text-xs font-mono uppercase tracking-widest hidden">
-                            NO EXECUTIONS LOGGED.
+                    <div class="p-6">
+                        <div class="w-full h-64 sm:h-72 bg-[#050914] rounded-lg border border-brand-border p-4 relative shadow-inner">
+                            <canvas id="qa-chart"></canvas>
                         </div>
                     </div>
                 </div>
 
+                <!-- ROW 3: Audit Log Table -->
+                <div class="titan-panel border-t-4 border-t-brand-gold flex-grow flex flex-col">
+                    <div class="titan-header px-6 py-4">
+                        <h3 class="text-xs font-bold text-white uppercase tracking-widest font-mono">Official Mock Audit Log</h3>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <!-- Log Input -->
+                        <div class="flex flex-col md:flex-row gap-4 mb-6 bg-[#050914] p-4 rounded-lg border border-brand-border shadow-inner">
+                            <input type="text" id="audit-module" placeholder="MODULE ID (e.g., CST-1)" class="titan-input px-4 py-3 rounded-lg text-sm font-mono uppercase font-bold flex-grow">
+                            <input type="number" id="audit-score" placeholder="SCORE (0-720)" class="titan-input px-4 py-3 rounded-lg text-sm font-mono font-bold w-full md:w-40 text-center">
+                            <button id="btn-add-audit" class="bg-brand-green hover:bg-emerald-400 text-[#050914] font-black px-8 py-3 rounded-lg text-xs font-mono uppercase tracking-widest transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)] whitespace-nowrap">
+                                LOG RESULT
+                            </button>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="overflow-x-auto rounded-lg border border-brand-border flex-grow bg-[#050914] shadow-inner">
+                            <table class="w-full text-left border-collapse whitespace-nowrap font-mono text-xs">
+                                <thead>
+                                    <tr class="bg-[#0d1326] text-brand-gold tracking-widest uppercase border-b border-brand-border">
+                                        <th class="px-5 py-4 font-bold">Date Executed</th>
+                                        <th class="px-5 py-4 font-bold">Module ID</th>
+                                        <th class="px-5 py-4 font-bold">Score</th>
+                                        <th class="px-5 py-4 font-bold">Status</th>
+                                        <th class="px-5 py-4 font-bold text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="audit-table-body" class="divide-y divide-brand-border">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                            <div id="empty-state" class="p-12 text-center text-slate-600 text-xs font-mono uppercase tracking-widest hidden">
+                                NO RECORDS LOGGED IN SECURE VAULT.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
             </main>
-        </div>
-    </div>
 
+        </div> <!-- End of 12-col grid -->
+    </div> <!-- End of main dashboard container -->
     <!-- ==========================================
-         JAVASCRIPT LOGIC (SECURE LOCKED VERSION)
+         JAVASCRIPT ENGINE (TITAN V8.0 SECURE)
          ========================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            
-            // --- CONSTANTS & CONFIG ---
-            const VALID_CREDENTIALS = ["NPSC-2027-001", "NPSC2027001"];
-            const LOCAL_STORAGE_DAILY = 'npsc_daily_data';
-            const LOCAL_STORAGE_WEEKLY = 'npsc_weekly_punch';
-            const LOCAL_STORAGE_MOCKS = 'npsc_mock_history';
-            
-            // --- STATE MANAGEMENT ---
+            const STORAGE_DAILY = 'npsc_v8_daily';
+            const STORAGE_WEEKLY = 'npsc_v8_weekly';
+            const STORAGE_MOCKS = 'npsc_v8_mocks';
+
             let dailyData = loadDailyData();
             let weeklyPunch = loadWeeklyPunch();
-            let mockHistory = JSON.parse(localStorage.getItem(LOCAL_STORAGE_MOCKS)) || [];
+            let mockHistory = JSON.parse(localStorage.getItem(STORAGE_MOCKS)) || [];
             let chartInstance = null;
-            let codeReader = null;
 
-            // --- WEEKLY PUNCH-IN MANAGEMENT ---
+            // --- HIGH-END AUDIO FEEDBACK ---
+            function playBeep() {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.frequency.setValueAtTime(1200, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.05, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.1);
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start(); osc.stop(ctx.currentTime + 0.1);
+                } catch(e) {}
+            }
+
+            // --- 1. SECURE WEEKLY PUNCH-IN (MON-SAT) ---
             const WEEK_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
             function getWeekKey() {
-                const now = new Date();
-                const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
-                const day = d.getUTCDay() || 7;
-                d.setUTCDate(d.getUTCDate() + 4 - day);
-                const yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
-                const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-                return `${d.getUTCFullYear()}-W${weekNo}`;
+                const d = new Date();
+                d.setHours(0, 0, 0, 0);
+                d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7);
+                const week1 = new Date(d.getFullYear(), 0, 4);
+                const weekNo = 1 + Math.round(((d.getTime() - week1.getTime()) / 86400000 - 3 + (week1.getDay() + 6) % 7) / 7);
+                return `${d.getFullYear()}-W${weekNo}`;
             }
 
             function loadWeeklyPunch() {
                 const currentWeek = getWeekKey();
-                let stored = JSON.parse(localStorage.getItem(LOCAL_STORAGE_WEEKLY));
+                let stored = JSON.parse(localStorage.getItem(STORAGE_WEEKLY));
                 if (!stored || stored.weekKey !== currentWeek) {
                     const newWeekly = {
                         weekKey: currentWeek,
                         records: { Monday: null, Tuesday: null, Wednesday: null, Thursday: null, Friday: null, Saturday: null }
                     };
-                    localStorage.setItem(LOCAL_STORAGE_WEEKLY, JSON.stringify(newWeekly));
+                    localStorage.setItem(STORAGE_WEEKLY, JSON.stringify(newWeekly));
                     return newWeekly;
                 }
                 return stored;
-            }
-
-            function saveWeeklyPunch() {
-                localStorage.setItem(LOCAL_STORAGE_WEEKLY, JSON.stringify(weeklyPunch));
-                renderWeeklyGrid();
             }
 
             function renderWeeklyGrid() {
@@ -445,149 +408,26 @@
                     const isToday = (day === currentDayName);
                     
                     const row = document.createElement('div');
-                    row.className = `flex justify-between items-center p-2 rounded border ${isToday ? 'bg-brand-blue/10 border-brand-blue/40 text-white' : 'bg-black/30 border-white/5 text-slate-400'}`;
+                    row.className = `flex justify-between items-center p-3 rounded-lg border ${isToday ? 'bg-brand-blue/10 border-brand-blue/40 text-white shadow-inner' : 'bg-[#050914] border-brand-border text-slate-500'}`;
                     
                     row.innerHTML = `
-                        <span class="text-[11px] font-bold ${isToday ? 'text-brand-blue' : ''}">${day.substring(0,3).toUpperCase()}</span>
-                        <span class="font-mono text-[11px] ${timeVal ? 'text-brand-green font-bold' : 'text-slate-600'}">${timeVal ? timeVal : '--:--'}</span>
+                        <span class="text-[11px] font-black tracking-widest ${isToday ? 'text-brand-blue' : ''}">${day.toUpperCase()}</span>
+                        <span class="font-mono text-[11px] tracking-wider ${timeVal ? 'text-brand-green font-bold' : 'text-slate-600'}">${timeVal ? timeVal : '--:--'}</span>
                     `;
                     gridContainer.appendChild(row);
                 });
             }
 
-            // --- AUTO-RESET LOGIC ---
-            function loadDailyData() {
-                const today = new Date().toLocaleDateString();
-                let stored = JSON.parse(localStorage.getItem(LOCAL_STORAGE_DAILY));
-                if (!stored || stored.date !== today) {
-                    const newData = { date: today, hours: 0, mcqs: 0 };
-                    localStorage.setItem(LOCAL_STORAGE_DAILY, JSON.stringify(newData));
-                    return newData;
-                }
-                return stored;
-            }
-
-            function saveDailyData() {
-                localStorage.setItem(LOCAL_STORAGE_DAILY, JSON.stringify(dailyData));
-                updateDailyUI();
-            }
-
-            function saveMockHistory() {
-                localStorage.setItem(LOCAL_STORAGE_MOCKS, JSON.stringify(mockHistory));
-                renderTable();
-                updateChart();
-            }
-
-            // --- AUDIO FEEDBACK ---
-            function playBeep() {
-                try {
-                    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                    const oscillator = audioCtx.createOscillator();
-                    const gainNode = audioCtx.createGain();
-                    oscillator.type = 'square';
-                    oscillator.frequency.setValueAtTime(1200, audioCtx.currentTime); 
-                    gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.1);
-                    oscillator.connect(gainNode);
-                    gainNode.connect(audioCtx.destination);
-                    oscillator.start();
-                    oscillator.stop(audioCtx.currentTime + 0.1);
-                } catch (e) {
-                    console.log("Audio not supported");
-                }
-            }
-
-            // --- AUTHENTICATION (LOGIN) ---
-            const loginOverlay = document.getElementById('login-overlay');
-            const dashboard = document.getElementById('app-dashboard');
-            const authInput = document.getElementById('auth-input');
-            const loginBtn = document.getElementById('login-btn');
-            const loginError = document.getElementById('login-error');
-            const videoElem = document.getElementById('scanner-video');
-            const scannerPlaceholder = document.getElementById('scanner-placeholder');
-            const scanAnimation = document.getElementById('scan-animation');
-
-            function initializeScanner() {
-                codeReader = new ZXing.BrowserMultiFormatReader();
-                
-                setTimeout(() => {
-                    codeReader.listVideoInputDevices().then((videoInputDevices) => {
-                        if (videoInputDevices.length > 0) {
-                            codeReader.decodeFromVideoDevice(null, 'scanner-video', (result, err) => {
-                                if (result) {
-                                    handleAuthentication(result.getText());
-                                }
-                            }).then(() => {
-                                scannerPlaceholder.classList.add('hidden');
-                                videoElem.classList.remove('hidden');
-                                scanAnimation.classList.remove('hidden');
-                            }).catch(err => {
-                                showScannerError();
-                            });
-                        } else {
-                            showScannerError();
-                        }
-                    }).catch((err) => {
-                        showScannerError();
-                    });
-                }, 500);
-            }
-
-            function showScannerError() {
-                scannerPlaceholder.innerHTML = `
-                    <svg class="w-8 h-8 mb-2 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                    <span class="text-brand-gold font-bold">CAMERA BLOCKED BY DEVICE</span><br>
-                    <span class="text-[10px] text-slate-400">Use manual override below (ID: NPSC-2027-001)</span>
-                `;
-            }
-
-            function handleAuthentication(code) {
-                if (VALID_CREDENTIALS.includes(code.trim().toUpperCase())) {
-                    playBeep();
-                    if (codeReader) codeReader.reset();
-                    loginOverlay.style.opacity = '0';
-                    setTimeout(() => {
-                        loginOverlay.classList.add('hidden');
-                        dashboard.classList.remove('hidden');
-                        updateDailyUI();
-                        renderWeeklyGrid();
-                        renderTable();
-                        initChart();
-                    }, 500);
-                } else {
-                    loginError.classList.remove('hidden');
-                    setTimeout(() => loginError.classList.add('hidden'), 3000);
-                }
-            }
-
-            loginBtn.addEventListener('click', () => handleAuthentication(authInput.value));
-            authInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleAuthentication(authInput.value); });
-            
-            initializeScanner();
-
-            // --- DASHBOARD: LOGOUT ---
-            document.getElementById('btn-logout').addEventListener('click', () => {
-                dashboard.classList.add('hidden');
-                loginOverlay.classList.remove('hidden');
-                loginOverlay.style.opacity = '1';
-                authInput.value = '';
-                initializeScanner();
-            });
-
-            // --- DASHBOARD: WEEKLY PUNCH-IN ACTION (SECURE LOCK) ---
-            const btnPunchIn = document.getElementById('btn-punch-in');
-
-            btnPunchIn.addEventListener('click', () => {
+            document.getElementById('btn-punch-in').addEventListener('click', () => {
                 const todayIndex = new Date().getDay();
                 const daysMapNum = { 1: 'Monday', 2: 'Tuesday', 3: 'Wednesday', 4: 'Thursday', 5: 'Friday', 6: 'Saturday' };
                 const currentDayName = daysMapNum[todayIndex];
 
                 if (!currentDayName) {
-                    alert("TODAY IS SUNDAY (REST DAY / QA AUDIT DAY). DUTY REPORTING IS MONDAY TO SATURDAY.");
+                    alert("TODAY IS SUNDAY (QA AUDIT DAY). DUTY REPORTING IS MONDAY TO SATURDAY.");
                     return;
                 }
-
-                // SECURE LOCK: Prevent Overwriting
+                // SECURE LOCK
                 if (weeklyPunch.records[currentDayName] !== null) {
                     alert(`ATTENDANCE ALREADY LOCKED FOR ${currentDayName.toUpperCase()} AT ${weeklyPunch.records[currentDayName]}. CANNOT OVERWRITE.`);
                     return;
@@ -597,34 +437,45 @@
                 let hours = now.getHours();
                 let minutes = now.getMinutes();
                 const ampm = hours >= 12 ? 'PM' : 'AM';
-                hours = hours % 12;
-                hours = hours ? hours : 12; 
+                hours = hours % 12 || 12; 
                 minutes = minutes < 10 ? '0' + minutes : minutes;
                 
                 weeklyPunch.records[currentDayName] = `${hours}:${minutes} ${ampm}`;
+                localStorage.setItem(STORAGE_WEEKLY, JSON.stringify(weeklyPunch));
                 playBeep();
-                saveWeeklyPunch();
+                renderWeeklyGrid();
             });
 
-            // --- DASHBOARD: DAILY YIELD & SESSION ---
-            const elDispHours = document.getElementById('display-hours');
-            const elBarHours = document.getElementById('bar-hours');
-            const elDispMcqs = document.getElementById('display-mcqs');
-            const elBarMcqs = document.getElementById('bar-mcqs');
+            // --- 2. DAILY YIELD METRICS (AUTO-RESET) ---
+            function loadDailyData() {
+                const today = new Date().toLocaleDateString();
+                let stored = JSON.parse(localStorage.getItem(STORAGE_DAILY));
+                if (!stored || stored.date !== today) {
+                    const newData = { date: today, hours: 0, mcqs: 0 };
+                    localStorage.setItem(STORAGE_DAILY, JSON.stringify(newData));
+                    return newData;
+                }
+                return stored;
+            }
+
+            function saveDailyData() {
+                localStorage.setItem(STORAGE_DAILY, JSON.stringify(dailyData));
+                updateDailyUI();
+            }
 
             function updateDailyUI() {
                 const hrs = parseFloat(dailyData.hours).toFixed(1);
-                elDispHours.textContent = `${hrs} / 10.0`;
+                document.getElementById('display-hours').textContent = `${hrs} / 10.0`;
                 let hrsPercent = Math.min((dailyData.hours / 10) * 100, 100);
-                elBarHours.style.width = `${hrsPercent}%`;
-                if(hrsPercent >= 100) elBarHours.classList.replace('bg-brand-blue', 'bg-brand-green');
-                else elBarHours.classList.replace('bg-brand-green', 'bg-brand-blue');
+                const barHours = document.getElementById('bar-hours');
+                barHours.style.width = `${hrsPercent}%`;
+                barHours.className = hrsPercent >= 100 ? 'bg-brand-green h-full transition-all duration-1000 shadow-[0_0_10px_rgba(16,185,129,0.8)]' : 'bg-brand-blue h-full transition-all duration-1000 shadow-[0_0_10px_rgba(14,165,233,0.8)]';
 
-                elDispMcqs.textContent = `${dailyData.mcqs} / 200`;
+                document.getElementById('display-mcqs').textContent = `${dailyData.mcqs} / 200`;
                 let mcqPercent = Math.min((dailyData.mcqs / 200) * 100, 100);
-                elBarMcqs.style.width = `${mcqPercent}%`;
-                if(mcqPercent >= 100) elBarMcqs.classList.replace('bg-brand-gold', 'bg-brand-green');
-                else elBarMcqs.classList.replace('bg-brand-green', 'bg-brand-gold');
+                const barMcqs = document.getElementById('bar-mcqs');
+                barMcqs.style.width = `${mcqPercent}%`;
+                barMcqs.className = mcqPercent >= 100 ? 'bg-brand-green h-full transition-all duration-1000 shadow-[0_0_10px_rgba(16,185,129,0.8)]' : 'bg-brand-gold h-full transition-all duration-1000 shadow-[0_0_10px_rgba(251,191,36,0.8)]';
             }
 
             document.getElementById('btn-log-session').addEventListener('click', () => {
@@ -649,14 +500,14 @@
                 }
             });
 
-            // --- DASHBOARD: AUDIT LOG (TABLE) ---
+            // --- 3. OFFICIAL MOCK AUDIT LOG ---
             const tBody = document.getElementById('audit-table-body');
             const emptyState = document.getElementById('empty-state');
 
             function getStatusData(score) {
-                if (score >= 650) return { text: 'VMMC CLEARED', color: 'bg-green-500/10 text-green-400 border border-green-500/30' };
-                if (score >= 550) return { text: 'ON TRACK', color: 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/30' };
-                return { text: 'NEEDS REVIEW', color: 'bg-red-500/10 text-red-400 border border-red-500/30' };
+                if (score >= 650) return { text: 'VMMC CLEARED', class: 'text-brand-green border-brand-green/30 bg-brand-green/10' };
+                if (score >= 550) return { text: 'ON TRACK', class: 'text-brand-gold border-brand-gold/30 bg-brand-gold/10' };
+                return { text: 'NEEDS REVIEW', class: 'text-brand-red border-brand-red/30 bg-brand-red/10' };
             }
 
             function renderTable() {
@@ -668,20 +519,18 @@
                     [...mockHistory].reverse().forEach((entry) => {
                         const status = getStatusData(entry.score);
                         const tr = document.createElement('tr');
-                        tr.className = 'hover:bg-white/5 transition-colors';
+                        tr.className = 'hover:bg-[#0d1326] transition-colors';
                         tr.innerHTML = `
-                            <td class="px-5 py-4 text-slate-400">${entry.date}</td>
-                            <td class="px-5 py-4 text-white font-bold uppercase">${entry.module}</td>
-                            <td class="px-5 py-4 text-brand-blue">${entry.score}</td>
+                            <td class="px-5 py-4 text-slate-400 font-bold tracking-wide">${entry.date}</td>
+                            <td class="px-5 py-4 text-white font-black uppercase tracking-widest">${entry.module}</td>
+                            <td class="px-5 py-4 text-brand-blue font-black text-sm">${entry.score}</td>
                             <td class="px-5 py-4">
-                                <span class="px-3 py-1 rounded text-[10px] tracking-widest ${status.color}">
+                                <span class="px-3 py-1.5 rounded-md text-[10px] tracking-widest border font-bold ${status.class}">
                                     ${status.text}
                                 </span>
                             </td>
                             <td class="px-5 py-4 text-center">
-                                <button onclick="deleteMock('${entry.id}')" class="text-slate-600 hover:text-brand-red transition-colors" title="Purge Record">
-                                    <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                                </button>
+                                <button onclick="deleteMock('${entry.id}')" class="text-slate-500 hover:text-brand-red transition-colors font-bold text-lg leading-none" title="Purge Record">&times;</button>
                             </td>
                         `;
                         tBody.appendChild(tr);
@@ -691,7 +540,9 @@
 
             window.deleteMock = function(id) {
                 mockHistory = mockHistory.filter(m => m.id !== id);
-                saveMockHistory();
+                localStorage.setItem(STORAGE_MOCKS, JSON.stringify(mockHistory));
+                renderTable();
+                updateChart();
             };
 
             document.getElementById('btn-add-audit').addEventListener('click', () => {
@@ -714,11 +565,13 @@
 
                 modInput.value = '';
                 scoreInput.value = '';
-                saveMockHistory();
+                localStorage.setItem(STORAGE_MOCKS, JSON.stringify(mockHistory));
+                renderTable();
+                updateChart();
                 playBeep();
             });
 
-            // --- DASHBOARD: ANALYTICS CHART ---
+            // --- 4. ANALYTICS CHART (Target 690+) ---
             function initChart() {
                 const ctx = document.getElementById('qa-chart').getContext('2d');
                 Chart.defaults.color = '#64748b';
@@ -732,10 +585,10 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
-                        plugins: {
+                        plugins: { 
                             legend: { display: false },
                             tooltip: {
-                                backgroundColor: 'rgba(7, 11, 18, 0.95)',
+                                backgroundColor: 'rgba(5, 9, 20, 0.95)',
                                 titleColor: '#fbbf24',
                                 bodyColor: '#f8fafc',
                                 borderColor: 'rgba(251, 191, 36, 0.3)',
@@ -743,24 +596,23 @@
                                 padding: 12,
                                 displayColors: false,
                                 titleFont: { family: "'JetBrains Mono', monospace", size: 11 },
-                                bodyFont: { family: "'JetBrains Mono', monospace", size: 13 }
+                                bodyFont: { family: "'JetBrains Mono', monospace", size: 13, weight: 'bold' }
                             }
                         },
                         scales: {
-                            y: {
-                                min: 0,
-                                max: 720,
-                                grid: { color: 'rgba(255, 255, 255, 0.03)' },
-                                ticks: { stepSize: 100, font: { size: 10 } }
+                            y: { 
+                                min: 0, max: 720, 
+                                grid: { color: 'rgba(255, 255, 255, 0.03)', drawBorder: false }, 
+                                ticks: { stepSize: 100, font: { size: 10 } } 
                             },
-                            x: {
-                                grid: { display: false },
-                                ticks: { font: { size: 10 } }
+                            x: { 
+                                grid: { display: false }, 
+                                ticks: { font: { size: 10 } } 
                             }
                         },
                         elements: {
-                            line: { tension: 0.3, borderWidth: 2 },
-                            point: { radius: 3, hoverRadius: 6, backgroundColor: '#fbbf24', borderWidth: 2, borderColor: '#000' }
+                            line: { tension: 0.3, borderWidth: 3 },
+                            point: { radius: 4, hoverRadius: 7, backgroundColor: '#fbbf24', borderWidth: 2, borderColor: '#050914' }
                         }
                     }
                 });
@@ -773,7 +625,7 @@
                         label: 'Official Score',
                         data: mockHistory.length > 0 ? mockHistory.map(m => m.score) : [0],
                         borderColor: '#0ea5e9',
-                        backgroundColor: 'rgba(14, 165, 233, 0.05)',
+                        backgroundColor: 'rgba(14, 165, 233, 0.1)',
                         fill: true
                     }]
                 };
@@ -786,32 +638,32 @@
                 }
             }
 
-            // --- DASHBOARD: CSV EXPORT ---
+            // --- 5. CSV EXPORT ---
             document.getElementById('btn-export').addEventListener('click', () => {
-                if (mockHistory.length === 0) {
-                    alert("NO EXECUTIONS LOGGED TO EXPORT.");
-                    return;
+                if (mockHistory.length === 0) { 
+                    alert("NO RECORDS LOGGED IN SECURE VAULT TO EXPORT."); 
+                    return; 
                 }
-
-                const headers = ["Date Executed", "Module ID", "Score", "Status"];
                 const rows = mockHistory.map(m => {
-                    const statusText = m.score >= 650 ? "VMMC CLEARED" : (m.score >= 550 ? "ON TRACK" : "NEEDS REVIEW");
-                    return [m.date, `"${m.module}"`, m.score, `"${statusText}"`].join(',');
+                    const status = m.score >= 650 ? "VMMC CLEARED" : (m.score >= 550 ? "ON TRACK" : "NEEDS REVIEW");
+                    return [m.date, `"${m.module}"`, m.score, `"${status}"`].join(',');
                 });
-                
-                const csvContent = [headers.join(','), ...rows].join('\n');
+                const csvContent = ["Date Executed,Module ID,Score,Status"].concat(rows).join('\n');
                 const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-                const url = URL.createObjectURL(blob);
-                
                 const link = document.createElement("a");
-                link.setAttribute("href", url);
-                link.setAttribute("download", `NPSC_AUDIT_LOG_${new Date().toISOString().split('T')[0]}.csv`);
-                document.body.appendChild(link);
+                link.href = URL.createObjectURL(blob);
+                link.download = `NPSC_AUDIT_LOG_${new Date().toISOString().split('T')[0]}.csv`;
                 link.click();
-                document.body.removeChild(link);
             });
 
+            // INITIALIZE TITAN SYSTEM
+            renderWeeklyGrid();
+            updateDailyUI();
+            renderTable();
+            initChart();
         });
     </script>
 </body>
 </html>
+
+    
